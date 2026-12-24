@@ -1,0 +1,57 @@
+# DriveLab
+
+面向自动驾驶数据平台和嵌入式 Linux 的中文项目练习站。在浏览器里写 C++17，逐步把函数接到日志回放和传感器网关两个项目里。
+
+[打开学习网站](https://cqgli.github.io/DriveLab/) · [直接练第一题](https://cqgli.github.io/DriveLab/#judge-digit) · [项目目录](https://cqgli.github.io/DriveLab/#route) · [反馈问题](https://github.com/cqgli/DriveLab/issues)
+
+**源码公开，采用 [PolyForm Noncommercial 1.0.0](LICENSE)。** 支持非商业学习、修改与分享，教育机构等使用范围以许可全文为准。第三方组件和外部资源另见 [NOTICE.md](NOTICE.md)。
+
+![今日学习页面展示可选时长、任务列表与当前阶段](media/DriveLab-home.png)
+
+## 第一次使用
+
+1. 进入「今日学习」，选 30 分钟。从判断数字字符、累积十进制数和拒绝非法输入开始。熟悉 C++ 的同学可以[直接挑战函数模板](https://cqgli.github.io/DriveLab/#task-tmpl)。
+2. 先预测样例输出，按需展开填空和提示，再独立补全函数。点击「运行并评测」或按 Ctrl + Enter。首次会加载约 27 MB 编译资源，请使用支持 WebAssembly 和 gzip 解压的现代浏览器。
+3. 完成第一阶段四个函数后进入[日志解析器工作台](https://cqgli.github.io/DriveLab/#build-d01)，实现 parse.cpp 中的错误分类逻辑。核对正常数据、坏行清单和退出码。改动上游源码后需要重新评测。
+4. 在「复习中心」重写错题。若想从空文件开始，在项目工作台选择「从零独立开发」。下载工程可获得当前源码、输入样本、CMake 文件和回归测试。
+
+## 两个项目怎么选
+
+| 项目 | 训练内容 | 需要额外环境的部分 |
+| --- | --- | --- |
+| DriveTrace | CSV 解析、最近帧匹配、TCP 分包、有界队列、时间切片、回放与故障定位 | 原生线程与网络、MCAP 工程、ROS 2 |
+| EdgeGateway | 采样时间轴、环形缓冲、CRC、字节序、CAN 解码、重发去重 | STM32、RT-Thread、树莓派 4B、Linux 驱动与联调 |
+
+![两个项目的学习路线入口](media/DriveLab-projects.png)
+
+共 20 个阶段、73 个训练步骤。编程训练提供 36 道题和 205 组基础用例，其中含 7 个故障或需求变更工单。面试准备按岗位整理了 60 道问题。题目按阶段组织，一道题可能对应多个步骤。
+
+浏览器联测只覆盖可移植模块。它不能验证刷板、内核加载、实时性、真实网络和 ROS 2 行为。平台自验记录由学习者填写。测试与参考实现都在前端，适用于自学，不能用于防作弊考试。示例均为教学用途，请勿接入实际车辆控制系统。
+
+## 在自己的电脑上运行
+
+仓库已经包含静态网站及编译资源。只需 Python 3.9 或更高版本，浏览器练习无需本地安装 C++ 编译器。
+
+```sh
+git clone https://github.com/cqgli/DriveLab.git
+cd DriveLab
+python -m http.server 8791 --bind 127.0.0.1 --directory docs
+```
+
+打开 [http://127.0.0.1:8791/](http://127.0.0.1:8791/)。Linux 或 macOS 上可将 python 换成 python3。Windows 安装 Python 后也可以双击 `Start-DriveLab.pyw`。请通过 HTTP 地址访问，直接双击 HTML 无法启动编译器。
+
+**保存与迁移**　本站使用浏览器本地存储，草稿和进度不会自动跨设备同步。更换网址、浏览器或清除站点数据前，在「能力报告」下载备份，到新网址恢复。仅导入可信的个人备份，不要提交包含代码、日志或个人信息的备份文件。
+
+## 修改和验证
+
+```sh
+python build.py
+python checks.py
+```
+
+- `page.html` 和根目录的 JS、CSS 负责界面与交互。修改后重新构建并提交生成的 docs 文件。不要直接修改生成的 index.html。
+- `tracks.js` 管理阶段和课程，`exercises.js` 与 `coaching.js` 管理题目、测试和提示。`workspace.js` 组装项目，`learning.js` 管理排期、错题和报告。
+- `docs/clang22` 存放浏览器编译器、Worker 与依赖，构建时保留该目录。GitHub Pages 从 main 分支的 docs 目录提供网站。
+- [DriveTrace](DriveTrace/README.md)、[LogWindow](LogWindow/README.md) 与 [入门工程](starter/README.txt) 是可下载的参考材料。需要在本地构建原生模块时，请按各目录说明准备工具链。
+
+欢迎提交问题和可复现的失败样例。请写明浏览器、页面路径、输入、预期与实际结果，并移除隐私信息。

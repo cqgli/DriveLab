@@ -1,0 +1,5 @@
+/build/
+*.partial/
+*.mcap
+!fixtures/TenMessages.mcap
+

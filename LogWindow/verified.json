@@ -1,0 +1,109 @@
+{
+  "project": "LogWindow/1",
+  "source": "9b4d3e36c7f7742541df33e0cff35c95de6af2a1",
+  "upstream": "All tests passed (1511 assertions in 19 test cases)",
+  "checks": [
+    {
+      "name": "previous",
+      "exit": 0,
+      "output": "rows=0 problems=0"
+    },
+    {
+      "name": "migrated",
+      "exit": 0,
+      "output": "rows=0 problems=1 invalid=1"
+    },
+    {
+      "name": "official",
+      "exit": 0,
+      "output": "messages=10 chunks=1\nexample 10"
+    },
+    {
+      "name": "bounds",
+      "exit": 0,
+      "output": "verified=4 first_ns=2 last_ns=4"
+    },
+    {
+      "name": "roundtrip",
+      "exit": 0,
+      "output": "messages=4 chunks=1\nexample 4"
+    },
+    {
+      "name": "duplicate",
+      "exit": 0,
+      "output": "verified=2 first_ns=3 last_ns=3"
+    },
+    {
+      "name": "gap",
+      "exit": 4,
+      "output": ""
+    },
+    {
+      "name": "overwrite",
+      "exit": 3,
+      "output": ""
+    },
+    {
+      "name": "reversed",
+      "exit": 2,
+      "output": ""
+    },
+    {
+      "name": "empty-range",
+      "exit": 2,
+      "output": ""
+    },
+    {
+      "name": "negative",
+      "exit": 2,
+      "output": ""
+    },
+    {
+      "name": "overflow",
+      "exit": 2,
+      "output": ""
+    },
+    {
+      "name": "missing-topic",
+      "exit": 4,
+      "output": ""
+    },
+    {
+      "name": "no-overlap",
+      "exit": 4,
+      "output": ""
+    },
+    {
+      "name": "truncated",
+      "exit": 3,
+      "output": ""
+    },
+    {
+      "name": "bad-pose",
+      "exit": 3,
+      "output": ""
+    },
+    {
+      "name": "ingest",
+      "exit": 0,
+      "output": "messages=3000 chunks=3\n/kitti/pose 3000"
+    },
+    {
+      "name": "multichunk",
+      "exit": 0,
+      "output": "verified=3000 first_ns=0 last_ns=299900000000"
+    },
+    {
+      "name": "last",
+      "exit": 0,
+      "output": "verified=1 first_ns=299900000000 last_ns=299900000000"
+    }
+  ],
+  "poses": {
+    "sha256": "90791a4113df979b149fa9e1104e960ea59f525a8318a202dbb6aec1a3d88793",
+    "clock": "synthetic 100 ms",
+    "full": "messages=4541 chunks=18\n/kitti/pose 4541",
+    "slice": "verified=2 first_ns=3900000000 last_ns=4000000000",
+    "reopen": "messages=2 chunks=1\n/kitti/pose 2"
+  }
+}

@@ -1,0 +1,56 @@
+<svg class="scene" viewBox="0 0 660 250" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .43 -1 .43 323 81)"><path d="M0 44V0H44" stroke="#b9efff" stroke-opacity=".29" fill="none"/></pattern>
+<linearGradient id="road" x1="0" y1="1" x2=".95" y2=".1"><stop stop-color="#2049f5"/><stop offset="1" stop-color="#123ee1"/></linearGradient>
+<linearGradient id="glass" x2=".33" y2="1"><stop stop-color="#4975ae"/><stop offset=".4" stop-color="#173363"/><stop offset="1" stop-color="#081a41"/></linearGradient>
+<linearGradient id="body" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d9edff"/><stop offset="1" stop-color="#78a8e8"/></linearGradient>
+<linearGradient id="rearPaint" x1=".3" y1="0" x2=".3" y2="1"><stop stop-color="#d8eeff"/><stop offset="1" stop-color="#8eb4e4"/></linearGradient>
+<linearGradient id="scan"><stop stop-color="#55f6ff" stop-opacity=".55"/><stop offset="1" stop-color="#50eaff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/></linearGradient>
+<mask id="edge"><path fill="url(#fade)" d="M0 0H660V250H0Z"/></mask>
+<g id="wheel" transform="skewY(-21)"><ellipse rx="14" ry="20" fill="#051645"/><ellipse rx="9" ry="14" fill="#83a5ce"/><ellipse rx="7" ry="12" fill="#243b64"/><path d="M0-11V11M-6-6 6 6 M-6 6 6-6" stroke="#acccf0" stroke-width="2"/><circle r="3.5" fill="#c9e4ff"/></g>
+<g id="post" stroke="#91e6ff"><circle r="4" fill="#85ffff"/><circle r="11" stroke-dasharray="3 3"/><path d="M0 0v39l-25 11m25-11 25 11" opacity=".65"/></g>
+</defs>
+<g mask="url(#edge)">
+<path d="M0 0H660V250H0Z" fill="url(#grid)"/>
+<path d="M-160 250 430-12H1080L470 260Z" fill="url(#road)" opacity=".78"/>
+<g transform="skewY(-23.5)" stroke="#a2eaff">
+<path d="M-30 183H700 M-30 190H700 M20 447H700 M20 454H700" stroke-width="1.7" opacity=".68"/>
+<path d="M0 273H710M0 365H710" stroke="white" stroke-width="3.4" stroke-dasharray="54 29" opacity=".75"/>
+<path d="M0 303H700 M0 333H700" opacity=".28"/>
+</g>
+<g stroke="#67eafa"><ellipse cx="389" cy="146" rx="227" ry="105" opacity=".27"/><ellipse cx="389" cy="146" rx="191" ry="85" opacity=".49" stroke-dasharray="7 5"/><ellipse cx="389" cy="146" rx="151" ry="67" opacity=".81"/><ellipse cx="389" cy="146" rx="126" ry="56" fill="#43eeff" fill-opacity=".13"/>
+<path d="M391 127 526-12H695V99Z" fill="url(#scan)" stroke="none"/><path d="M389 125 526-12M389 125 680 97M389 125 645 15" opacity=".62"/>
+<path d="m210 65 20-9 66 29-21 9zM210 65v-34l20-9 66 29v34m-86-54 65 29 21-9m-21 9v34m-45-72v34" fill="#77f1ff" fill-opacity=".06"/>
+<path d="m547 156 37-16 54 24-37 16zM547 156v-39l37-16 54 24v39m-91-47 54 24 37-16m-37 16v39m-17-79v39" fill="#77f1ff" fill-opacity=".09"/>
+<path d="m123 145 12-5 12 5-12 5zM135 145v-32l41-18h43M556 211l35-15h50" opacity=".65"/>
+</g>
+<use href="#post" x="543" y="31"/><use href="#post" x="200" y="165"/>
+<g transform="translate(273 41)">
+<path d="m0 133 13-13 146-60 66 20-1 16-143 70z" fill="#071375" opacity=".55"/>
+<path d="m22 120 43 24 27 8 121-59-6-40-131 31z" fill="#0a2152"/>
+<use href="#wheel" x="41" y="135"/><use href="#wheel" x="115" y="132"/><use href="#wheel" x="196" y="95"/>
+<path d="m10 92 21-17 31-32q8-7 23-10l45-10q9-1 24 5l32 14q28 5 32 24l1 15-7 7q-1-23-16-18-14 4-17 31l-46 23q-1-23-16-19-17 3-20 34l-18 11-62-20z" fill="url(#body)"/>
+<path d="m10 92 21-17 31-32q8-7 23-10l45-10q9-1 24 5l32 14q17 2 25 11l-93 43-42 21z" fill="#f6fbff"/>
+<path d="m31 75 34-31 15-5 48 15-28 34-15 6z" fill="url(#glass)"/>
+<path d="m36 74 30-26 43 13-14 23z" fill="#406094" opacity=".48"/>
+<path d="m63 43 23-10 42-9q17-1 30 6l-33 22z" fill="#edf8ff"/>
+<path d="m103 90 29-36q7-8 20-11l12-3q11-2 25 6l-44 24z" fill="url(#glass)"/>
+<path d="m113 81 23-27 6-3 3 14zm38-18-3-15q14-7 31-2z" fill="#3f6393"/>
+<path d="m104 91 86-43 23 6-111 56z" fill="#fff" opacity=".54"/>
+<path d="m148 70 3 33 27-13 4-32M148 103l-14 8-6-29" stroke="#5689c6" stroke-width="1"/>
+<path d="m152 77 7-4m-24 12 6-3" stroke="#315786" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m172 61 6-8q10-5 12 1l-1 4-12 6z" fill="#102e59"/>
+<path d="m12 91 19-16 62 20-13 15z" fill="#e2f3ff"/>
+<path d="m8 93 72 17-2 40-63-16q-9-3-9-13z" fill="url(#rearPaint)"/>
+<path d="m8 95 69 17 24-12-11 15-12 5-68-17z" fill="#162450"/>
+<path d="m10 98 67 17 18-9" stroke="#ff475f" stroke-width="4"/>
+<path d="m11 97 19 5m31 8 16 4 16-7" stroke="#ffd3da" stroke-width="1.6"/>
+<path d="m6 120 72 19 16-9-2 11-14 10-63-16q-10-3-9-15Z" fill="#1d365c"/>
+<path d="m33 117 24 6v8l-24-6z" fill="#f4fdff"/>
+<path d="m14 127 56 15" stroke="#87b9e5" stroke-width="2"/>
+<ellipse cx="110" cy="38" rx="16" ry="6" fill="#9bbedd"/><path d="M98 38V27h24v11q-12 7-24 0" fill="#173760"/><ellipse cx="110" cy="27" rx="12" ry="4" fill="#c9f6ff"/><path d="M98 33q12 5 24 0" stroke="#4af7ff" stroke-width="3"/>
+</g>
+<g stroke="#7bf7ff" transform="translate(383 72)"><ellipse rx="32" ry="12"/><ellipse rx="51" ry="20" opacity=".7"/><ellipse rx="75" ry="30" opacity=".45" stroke-dasharray="3 4"/><path d="M0-5V-33l36-18h57"/><circle cy="-5" r="3" fill="white"/></g>
+<g fill="#d3fbff" font-size="11" font-family="monospace" letter-spacing="1.2"><text x="425" y="17">LIDAR</text><text x="163" y="91">CAM 01</text><text x="596" y="191">GPS</text></g>
+</g></svg>

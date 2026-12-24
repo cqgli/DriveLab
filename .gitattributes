@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.mcap binary
+*.bin binary
+*.zip binary
+docs/clang22/* linguist-vendored
+docs/clang22/shim/* linguist-vendored
+LogWindow/vendor/** linguist-vendored
+docs/index.html linguist-generated

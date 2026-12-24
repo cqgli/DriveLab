@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveLab · 智驾项目学习路线</title>
+<style>@STYLE@
+/*@THEME*/
+/*@IVSTYLE*/
+/*@STUDIOCSS*/
+/*@PLATFORMCSS*/
+/*@PROJECTCSS*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#225bff"/><path fill="white" d="M6 30 16 10h3l-5 20zm28 0L24 10h-3l5 20z"/><path d="M20 14v3m0 4v6" stroke="white" stroke-width="2"/></svg>DriveLab</div>
+<nav><button class="tab" id="today11">今日学习</button><button id="home" class="tab active">项目工作台</button><button id="resume" class="tab" hidden>基础训练</button><button id="platformTab" class="tab" hidden>回放台</button><button id="labTab" class="tab">编程训练</button><button class="tab" id="review11">复习中心</button><button id="ivBtn" class="tab">面试准备</button><button class="tab" id="report11">能力报告</button><button class="tab" id="notes" hidden>实验笔记</button></nav>
+<a id="zip" download="DriveLab.zip" href="data:application/zip;base64,@ZIP@" hidden>首个项目包</a>
+<a id="capZip" download="DriveTrace.zip" href="data:application/zip;base64,@CAPSTONE@" hidden>教学包</a>
+
+</div></header>
+<main class="wrap">
+<section class="hero">
+@SCENE@
+<div class="intro" id="intro"></div>
+</section>
+<section id="catalog"></section>
+<section id="platform" hidden></section>
+<section id="labView" hidden></section>
+<section id="interview" hidden></section>
+<section id="project" hidden>
+<div class="projectHead"><button class="soft" id="back" data-icon="layers">全部项目</button><span id="crumb"></span><button class="download" id="sheet" data-icon="download">下载任务书</button></div>
+<div class="workspace">
+<aside><div class="card steps"><div class="line"><h2>项目任务</h2><span id="progress"></span></div>
+<div class="track"><div id="bar"></div></div>
+<div id="tasks"></div></div>
+<button class="noteLink" id="noteLink"><span data-icon="edit">记录实验笔记</span><small id="noteCount"></small></button></aside>
+<div class="rightcol"><article id="lesson" class="card" tabindex="-1"></article>
+<div class="card guide" id="guide"></div></div>
+</div>
+</section>
+<footer><a href="https://github.com/cqgli/DriveLab" target="_blank" rel="noopener">DriveLab · GitHub</a> <a href="LICENSE.txt" target="_blank" rel="noopener">非商业许可</a> <a href="https://github.com/cqgli/DriveLab/blob/main/NOTICE.md" target="_blank" rel="noopener">第三方声明</a><span id="storage"></span></footer>
+</main>
+<dialog id="journal" aria-labelledby="noteTitle">
+<div class="line"><h2 id="noteTitle">实验笔记</h2><button id="close" data-icon="x" aria-label="关闭"></button></div>
+<p>记录你的预测、运行结果和修改。笔记随输入保存在当前浏览器。</p>
+<div id="notesList"></div>
+<div class="line"><button class="soft" id="export" data-icon="download">导出笔记</button><button id="done" class="primary">完成</button></div>
+</dialog>
+<dialog id="jdDlg" aria-labelledby="jdTitle">
+<div class="line"><h2 id="jdTitle">匹配岗位技能</h2><button aria-label="关闭" data-icon="x" onclick="this.closest('dialog').close()"></button></div>
+<p>粘贴岗位职责和任职要求。浏览器只保存命中的技能词，按每个专题的命中词数排序。请自行核对未覆盖的要求。</p>
+<textarea id="jobText" aria-label="职位描述" placeholder="例如，负责车端数据采集，熟悉 C++、Linux、TCP 和多线程。"></textarea>
+<p id="jdError" role="status"></p><button class="primary" id="matchJD">生成优先题单</button></dialog>
+<dialog id="mock" aria-labelledby="mockTitle"><div class="line"><h2 id="mockTitle">模拟面试</h2><button aria-label="结束本轮" data-icon="x" onclick="this.closest('dialog').close()"></button></div><div id="mockBody"></div></dialog>
+<dialog id="manage6" aria-labelledby="manageTitle"><div class="line"><h2 id="manageTitle">勾选已学知识</h2><button aria-label="关闭" data-icon="x" onclick="this.closest('dialog').close()"></button></div>
+<p>勾选后，所有项目都会跳过这个知识点。取消勾选可恢复学习，项目验收和笔记不受影响。</p>
+<input type="search" id="find6" placeholder="查找知识点，例如 CMake、CSV" aria-label="搜索知识点">
+<div id="manageList"></div><div class="actions"><button class="soft" onclick="this.closest('dialog').close()">取消</button><button id="apply6" class="primary">保存选择</button></div></dialog>
+<script>@APP@</script></body></html>

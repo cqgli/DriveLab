@@ -1,0 +1,25 @@
+#zip[hidden],#labView[hidden]{display:none!important}
+.spec{padding:23px 28px;margin-bottom:22px}.pipeline,.labActions,.labBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spec p,.labMain p,.lessonMini p,.contract p{color:#425875;margin-top:9px;line-height:1.78}
+.spec details,.lessonMini details,.labMain details{padding:12px 0}.spec details:last-child,.lessonMini details:last-child{border:none;padding-bottom:0}
+.pipeline{margin:16px 0 4px}.pipeline button{background:#edf4ff;color:#1c53ca;border-radius:9px;flex:1;padding:11px 9px;font-weight:600;white-space:nowrap}
+.pipeline button:hover,.labItem:hover{background:#dfeaff}
+.contract{margin-top:16px;padding:20px}.contract h3{margin:7px 0 0;font-size:16px;overflow-wrap:anywhere}.contract p,.contract b{font-size:15px}.contract p{margin-bottom:10px}.contract small{color:var(--blue);font-weight:bold}
+.desk{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
+.labMenu{padding:17px 12px}.labMenu h2{padding:4px 10px 14px}
+.labItem{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:10px;border-radius:8px;font-size:15px}
+.labItem span{font:600 14px var(--mono);color:var(--blue);width:20px}
+.labItem[aria-current=true]{background:#eaf1ff;color:var(--blue);font-weight:600}
+.labMain{min-width:0;padding:24px 28px}.labMain small,.limit{color:#65748b;font-size:14px}
+.labBar{margin-top:16px;background:#203555;padding:12px 18px;border-radius:12px 12px 0 0;color:#d4e5ff;font:14px var(--mono)}
+.labBar span{margin-right:auto}.labBar button{font:14px "Microsoft YaHei",sans-serif;color:white}
+#labCode{background:#11213b;tab-size:4;border:none;color:#edf5ff;padding:17px 18px;border-radius:0 0 12px 12px;margin-top:0;height:365px;white-space:pre;overflow:auto;font:15px/1.65 var(--mono)}
+.labActions{margin:16px 0}.labMain pre{background:#eef4ff;border-radius:12px;margin-top:12px;font-size:14px}
+#copyHint{color:#2d5c85;font-size:14px}
+.lessonMini{background:#f1f6ff;border:1px solid #deeaff;border-radius:12px;padding:15px 18px;margin:16px 0 20px}
+.lessonMini strong{color:#234c9a}.lessonMini .soft{background:#fff;border:1px solid #d3e3ff;flex:none}
+.lessonMini summary{font-size:15px}.lessonMini a,.cloud a{text-decoration:underline}.lessonMini p{font-size:15px}
+#catalog .summary small{font-size:13px}
+@media(min-width:821px) and (max-width:1070px){.top{gap:18px}.top nav{gap:15px}.top .tab{font-size:14px}.top .download{padding:8px}.logo{font-size:20px}}
+@media(max-width:820px){.desk{display:block}.labMenu{margin-bottom:14px;display:flex;overflow:auto;gap:6px;padding:8px}.labItem{white-space:nowrap;width:auto;padding:8px}.labItem span{width:auto}.labMenu h2,.contract{display:none}.labMain,.spec{padding:15px}.spec .line,.lessonMini .line{flex-wrap:wrap}.pipeline{gap:6px}.pipeline button{font-size:14px}.lessonMini{padding:12px}.labBar button{font-size:13px}.top nav .tab{white-space:nowrap;font-size:14px}.top nav .tab:nth-child(3){flex:.8}.labActions a,.labActions button{font-size:14px;padding:10px 11px}.labMain .line{flex-wrap:wrap}}
+@media(max-width:375px){.top nav .tab{font-size:13px}.labBar{padding:12px 9px}.labBar button{font-size:12px}}

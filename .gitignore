@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.pyc
+*.exe
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/
+*.tar
+*.bak
+DriveLab-*.json
