@@ -23,3 +23,11 @@ with tempfile.TemporaryDirectory() as directory:
         assert p.returncode == code and report["ok"] == (code == 0)
         assert report["exportId"] == manifest["exportId"]
         assert report["steps"][-1]["name"] == ("poll" if code == 0 else "ctest")
+
+    manifest["tests"] = 2
+    (work / "stage.json").write_text(json.dumps(manifest))
+    (work / "main.cpp").write_text("int main(){ return 0; }\n")
+    p = subprocess.run([sys.executable, str(work / "verify.py")], cwd=work)
+    report = json.loads((work / "drivelab-result.json").read_text())
+    assert p.returncode == 1 and not report["ok"]
+    assert report["steps"][-1]["name"] == "build"
