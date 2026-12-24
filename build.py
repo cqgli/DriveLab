@@ -47,7 +47,7 @@ page=page.replace('@CAPSTONE@',base64.b64encode(bundle.getvalue()).decode()).rep
 
 (root/"docs").mkdir(exist_ok=True)
 page=page.replace('/*@PLATFORM*/',read('platform.js')).replace('/*@PLATFORMCSS*/',read('platform.css')).replace('@CASELOG@',json.dumps(clean('DriveTrace/data/incident.csv')))
-page=page.replace('/*@PROJECTS*/',read('projects.js')+'\n'+read('window.js')+'\n'+read('tracks.js')+'\n'+read('path.js')+'\n'+read('exercises.js')+'\n'+read('judge-ui.js')+'\n'+read('coaching.js')+'\n'+read('workspace.js')+'\n'+read('learning.js')).replace('/*@PROJECTCSS*/',read('projects.css')+'\n'+read('window.css')+'\n'+read('path.css')+'\n'+read('journey.css')+'\n'+read('judge.css')+'\n'+read('learning.css'))
+page=page.replace('/*@PROJECTS*/',read('projects.js')+'\n'+read('window.js')+'\n'+read('tracks.js')+'\n'+read('path.js')+'\n'+read('exercises.js')+'\n'+read('judge-ui.js')+'\n'+read('coaching.js')+'\n'+read('workspace.js')+'\n'+read('curriculum.js')+'\n'+read('learning.js')+'\n'+read('progress.js').replace('/*NATIVE_FILES*/{}',json.dumps({file:read('native/'+file) for file in ['verify.py','native.cpp']},ensure_ascii=False))).replace('/*@PROJECTCSS*/',read('projects.css')+'\n'+read('window.css')+'\n'+read('path.css')+'\n'+read('journey.css')+'\n'+read('judge.css')+'\n'+read('learning.css')+'\n'+read('progress.css'))
 project=root/'LogWindow'
 page=page.replace('@MEASURED@',read('LogWindow/verified.json'))
 with ZipFile(root/'docs'/'LogWindow.zip','w',ZIP_DEFLATED) as zf:

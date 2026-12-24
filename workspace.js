@@ -1,5 +1,6 @@
 const keys11=allStages9.map(t=>stageKey10(t.p,t.s));
 function stage11(k){
+ if(problems10[k]?.stage)k=problems10[k].stage;
  if(k.startsWith('bug'))k=orders11[Number(k.slice(3))][1];
  return stage10(k)||allStages9[0]
 }
@@ -15,7 +16,7 @@ try{Object.assign(school11,JSON.parse(localStorage.getItem(root11)||'{}'))}catch
 function save11(){try{localStorage.setItem(root11,JSON.stringify(school11));return true}catch{$('storage').textContent='浏览器存储已满，请导出记录';return false}}
 function invalidate11(k){
  for(const id of keys11)if(parts11(id).includes(k)){
-  delete school11.gates[id];if(school11.proof[id])school11.proof[id].submitted=false
+  delete school11.gates[id];delete school11.native?.[id];delete school11.pack12?.[id];if(school11.proof[id])school11.proof[id].submitted=false
  }
  save11()
 }
@@ -193,6 +194,7 @@ endif()`.replaceAll('@','$');
  for(const id of parts11(k))if(school11.files[id])all['integration/'+id+'.txt']=school11.files[id];
  for(const id of parts11(k))if(school11.files['own-'+id])all['independent/'+id+'.cpp']=school11.files['own-'+id];
  all['NOTICE.txt']='DriveLab · PolyForm Noncommercial License 1.0.0\nhttps://polyformproject.org/licenses/noncommercial/1.0.0\nhttps://github.com/cqgli/DriveLab\n';
+ exportChecks12(k,all);
  tar11(name,all)
 }
 
@@ -212,7 +214,7 @@ function studio11(k){
  <div class="actions"><button class="primary" id="test11">运行模块联测</button><a id="unit11" class="soft"></a></div><div id="log11" role="status"></div>
  <details><summary>测试样本与预期</summary>${fixture11(k).map(([input,text,exit],i)=>`<h3>样本 ${i+1} · 退出码 ${exit}</h3><pre>${esc(input)}\n预期输出\n${esc(text)}</pre>`).join('')}</details>
  <details><summary>下载后如何复现</summary><p>解包进入项目目录，运行 sh run.sh。需要 CMake 和 C++17 编译器。测试入口为 src/main.cpp，单题和联测都注册到 CTest。integration 下的个人平台代码单独保存，不参与便携测试。</p></details></section></div>
- <section class="card block11 bottom11"><div class="line"><h2>工程自验 · ${g.file}</h2><span id="state11" class="tag"></span></div><p>${g.gate}</p><p>浏览器仅联测可移植 C++ 模块。以下为本人记录，网站无法核验外部设备或日志真实性。</p>
+ ${nativeHTML12(k)}<section class="card block11 bottom11"><div class="line"><h2>工程自验 · ${g.file}</h2><span id="state11" class="tag"></span></div><p>${g.gate}</p><p>浏览器仅联测可移植 C++ 模块。以下为本人记录，网站无法核验外部设备或日志真实性。</p>
  <label>验证环境 <select id="env11">${['请选择','电脑模拟','虚拟 CAN','本机 Linux','树莓派 4B','STM32 开发板','双端真机联调'].map(x=>'<option>'+x+'</option>').join('')}</select></label>
  <label>复现命令或操作<input id="cmd11" placeholder="包括代码路径或提交版本"></label>
  <label>记录 ${evidence11[keys11.indexOf(k)]}<textarea id="proof11" placeholder="写出预期、实测结果、未完成项，或导入文本日志。"></textarea></label>
@@ -271,6 +273,6 @@ function studio11(k){
   if(!$('env11').selectedIndex||!proof.cmd||!proof.notes){msg.textContent='请填写环境、复现操作和实测结果。';return}
   proof.submitted=day11();save11();update();msg.textContent='已记录 · '+proof.env+' · 仅为自验'
  };
- $('del11').onclick=record
+ $('del11').onclick=record;bindNative12(k)
 }
 

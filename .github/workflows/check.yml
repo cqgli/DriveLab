@@ -14,6 +14,13 @@ jobs:
           python3 build.py
           python3 checks.py
           node -e "new (require('node:vm').Script)(require('node:fs').readFileSync('docs/index.html', 'utf8').split('<script>')[1].split('</script>')[0])"
+      - name: Check training solutions and known defects
+        run: |
+          node test-course.cjs
+          g++ -std=c++17 build/test-course.cpp -o build/test-course
+          ./build/test-course
+      - name: Test Linux report and reference probes
+        run: python3 native/test_verify.py
       - name: Test DriveTrace
         run: |
           cmake -S DriveTrace -B build

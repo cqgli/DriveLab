@@ -81,7 +81,7 @@ function question11(k,mode){
  const q=problems10[k];
  if(mode==='normal')return q;
  // Remove the body even for faulty-code tickets.
- return {...q,cases:[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:q.code.slice(0,q.code.indexOf('using namespace std;')+20)+'\n\n// 独立写出接口与实现\n'}
+ return {...q,cases:q.stage?[...q.cases].reverse():[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:q.code.slice(0,q.code.indexOf('using namespace std;')+20)+'\n\n// 独立写出接口与实现\n'}
 }
 
 // Short prediction and fill-in activities never grant a full exercise pass.

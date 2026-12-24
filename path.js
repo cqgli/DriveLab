@@ -70,7 +70,7 @@ function overview9(p){
  $('intro').innerHTML='<div class="overline"><span>项目 0'+(p+1)+'</span>'+name+'</div><h1>'+title+'</h1><div class="meta"><a class="start" href="'+location9(current)+'">'+(count9(list)===list.length?'复习':count9(list)?'继续训练':'开始训练')+'</a><span>'+label9(current)+'</span></div>';
  $('catalog').innerHTML='<div class="line label8"><a href="#route">全部项目</a>'+progress9(list)+'</div><div class="card outline9">'+allStages9.filter(x=>x.p===p).map(({s,title,file,list,goal,gate,hash})=>{
  const passed=count9(list),chosen=location.hash===hash||(!location.hash.slice(paths9[p].length)&&list.includes(current));
- return '<details class="stage9" id="unit9-'+s+'" '+(chosen?' open':'')+'><summary><span>'+two9(s+1)+'</span><strong>'+title+'</strong><small>'+(status11(stageKey10(p,s)))+'</small></summary><div class="fold9"><p>'+goal+'</p><code>'+file+'</code>'+list.map((id,i)=>'<a href="'+location9(id)+'"><span class="circle9 '+(finished9(id)?'yes9':'')+'">'+(finished9(id)?'✓':i+1)+'</span>'+label9(id)+'<small>'+(finished9(id)?'复习':current===id?(count9(trackList9(p))?'继续':'开始'):'进入')+'</small></a>').join('')+chip10(p,s)+studioLink11(stageKey10(p,s))+'<div class="test9"><b>阶段验收</b>　'+gate+'</div></div></details>'
+ return '<details class="stage9" id="unit9-'+s+'" '+(chosen?' open':'')+'><summary><span>'+two9(s+1)+'</span><strong>'+title+'</strong><small>'+(status11(stageKey10(p,s)))+'</small></summary><div class="fold9"><p>'+goal+'</p><code>'+file+'</code>'+list.map((id,i)=>'<a href="'+location9(id)+'"><span class="circle9 '+(finished9(id)?'yes9':'')+'">'+(finished9(id)?'✓':i+1)+'</span>'+label9(id)+'<small>'+(finished9(id)?'复习':current===id?(count9(trackList9(p))?'继续':'开始'):'进入')+'</small></a>').join('')+pathLink12(stageKey10(p,s))+chip10(p,s)+studioLink11(stageKey10(p,s))+'<div class="test9"><b>阶段验收</b>　'+gate+'</div></div></details>'
  }).join('')+'</div><div class="line foot9"><button class="jump" onclick="reportPlan9('+p+')">导出项目记录</button><button class="jump" onclick="manage6()">我的知识库</button><a href="#contract">联调协议与样本</a></div><details class="library9"><summary>工程材料与拓展练习</summary>'+(p?'<a href="#project-A">树莓派驱动训练</a><a href="#project-B">虚拟 CAN 训练</a>':'<button onclick="$(\'zip\').click()">C++ 入门包</button><button onclick="$(\'capZip\').click()">DriveTrace 教学包</button><a href="LogWindow.zip" download>LogWindow 源码</a><a href="#project-C">视觉模型部署选修</a><a href="#practice">原有工程任务</a>')+'</details>';
  document.querySelectorAll('.stage9').forEach((d,s)=>{d.ontoggle=()=>{if(d.open&&d.matches(':focus-within')){document.querySelectorAll('.stage9[open]').forEach(other=>{if(other!==d)other.open=false});history.replaceState(null,'',stage9(p,s));d.scrollIntoView({block:'nearest'})}}});
  window.scrollTo(0,0);
@@ -94,6 +94,7 @@ function next9(id){
  if(t)return '<a class="primary" href="'+location9(t)+'">下一步 · '+label9(t)+'</a>';
  const key=stageKey10(p,s);
  if(!bank10.passed[key])return '<a class="primary" href="#judge-'+key+'">进入阶段代码评测</a>';
+ if(!bank10.passed['move'+key])return pathLink12(key)+studioLink11(key);
  if(!valid11(key))return studioLink11(key);
  const other=tracks9[p][4].slice(s+1).find(v=>v[2].some(k=>!finished9(k)));
  return other?'<a class="primary" href="'+location9(pending9(other[2]))+'">下一阶段 · '+other[0]+'</a>':'<a class="primary" href="'+hash+'">查看项目进度</a>'
@@ -121,7 +122,7 @@ function lesson8(){
  const guide=$('guide'),panel=document.createElement('details');
  panel.innerHTML='<summary>配套课程、样例与交付要求</summary>';
  while(guide.firstChild)panel.append(guide.firstChild);
- guide.append(panel);
+ guide.append(panel);guide.insertAdjacentHTML('afterbegin',pathLink12(stageKey10(group.p,group.s)));
  $('jump').onclick=()=>{panel.open=true;guide.scrollIntoView({block:'start'})};
  $('project').querySelector('.contract')?.remove();
  $('lesson').querySelectorAll('.test9').forEach(el=>el.remove());
@@ -210,7 +211,7 @@ function lab9(id,keep=false){
  (r.at===r.total-1?close9(id):'')+
  '<div class="line record9"><label for="note9">实验记录</label><select id="mode9" aria-label="验证环境"><option>未验证</option><option>浏览器评测</option><option>电脑模拟</option><option>虚拟 CAN</option><option>本机实测</option><option>开发板实测</option><option>双端真机联调</option></select></div>'+
  '<textarea id="note9" placeholder="记录代码位置、执行命令、预期与实际输出。"></textarea><div class="actions"><button id="mark9" class="'+(checked?'soft':'primary')+'">'+(checked?'撤销完成':'已自行验收，标记完成')+'</button>'+(checked?next9(id):'')+'</div>';
- $('guide').innerHTML='<details><summary>本阶段交付与集成</summary>'+close9(id)+'<button class="jump" onclick="reportPlan9('+r.p+')">导出项目记录</button></details>';
+ $('guide').innerHTML=pathLink12(stageKey10(r.p,r.s))+'<details><summary>本阶段交付与集成</summary>'+close9(id)+'<button class="jump" onclick="reportPlan9('+r.p+')">导出项目记录</button></details>';
  $('note9').value=val;$('noteCount').textContent=val.trim()?'已记录':'未记录';
  $('note9').oninput=e=>{book.texts[field]=e.target.value;persist();$('noteCount').textContent=e.target.value.trim()?'已记录':'未记录'};
  $('mode9').value=book.modes9?.[id]||'未验证';

@@ -24,9 +24,18 @@
 
 ![两个项目的学习路线入口](media/DriveLab-projects.png)
 
-共 20 个阶段、73 个训练步骤。编程训练提供 36 道题和 205 组基础用例，其中含 7 个故障或需求变更工单。面试准备按岗位整理了 60 道问题。题目按阶段组织，一道题可能对应多个步骤。
+共 20 个阶段、73 个训练步骤。编程训练提供 116 道常规练习（含 27 个故障或需求变更工单），另有 20 道独立限时题，合计 731 组基础用例。面试准备按岗位整理了 60 道问题。题目按阶段组织，一道题可能对应多个步骤。
 
 浏览器联测只覆盖可移植模块。它不能验证刷板、内核加载、实时性、真实网络和 ROS 2 行为。平台自验记录由学习者填写。测试与参考实现都在前端，适用于自学，不能用于防作弊考试。示例均为教学用途，请勿接入实际车辆控制系统。
+
+## 递进训练、迁移与验收
+
+- 从[队列与排空](https://cqgli.github.io/DriveLab/#path-d05)或[设备热拔插](https://cqgli.github.io/DriveLab/#path-e06)体验五步训练。先练基础与进阶，再完成模块函数，最后处理变化的需求和故障代码。同题重写、需求迁移和限时考核各自记录。
+- 20 个阶段各有一道独立限时题，可选 15、30、60 或 90 分钟。计时和草稿留在当前浏览器，切换页面不会暂停。考核不提供提示，题目和测试在客户端公开，成绩用于自测。
+- 在工作台下载工程并解压。在可信的 Linux 或 WSL2 环境运行 `python3 verify.py`，需要 CMake 3.16+、Make、g++ 和 Python 3.9+。先对当前工程做 CTest 回归，再运行 RAII、本地流套接字、条件变量和 poll 四组参考实验。回到同一阶段导入 `drivelab-result.json`。修改工程源码后旧报告失效。导入只核对版本与结果格式，不鉴别报告真伪。
+- 在工作台关联自己的 GitHub 提交、PR 或 Issue。能力报告可导出 Markdown 进度，关联记录不自动推送。只分享自己允许公开的内容。
+
+![异步处理阶段的递进训练与知识迁移](media/DriveLab-stages.png)
 
 ## 在自己的电脑上运行
 
@@ -47,10 +56,14 @@ python -m http.server 8791 --bind 127.0.0.1 --directory docs
 ```sh
 python build.py
 python checks.py
+node test-course.cjs
+g++ -std=c++17 build/test-course.cpp -o build/test-course
+./build/test-course
 ```
 
 - `page.html` 和根目录的 JS、CSS 负责界面与交互。修改后重新构建并提交生成的 docs 文件。不要直接修改生成的 index.html。
-- `tracks.js` 管理阶段和课程，`exercises.js` 与 `coaching.js` 管理题目、测试和提示。`workspace.js` 组装项目，`learning.js` 管理排期、错题和报告。
+- `tracks.js` 管理阶段和课程，`curriculum.js` 保存递进、工单及限时题，`progress.js` 管理验收、评估与 GitHub 关联，`exercises.js` 与 `coaching.js` 管理题目、测试和提示。`workspace.js` 组装项目，`learning.js` 管理排期、错题和报告。
+- 运行完整自测需要 Node.js 18+、g++。在 Linux 使用 `python3 native/test_verify.py` 检查本地回归工具。网页构建本身只依赖 Python 标准库。
 - `docs/clang22` 存放浏览器编译器、Worker 与依赖，构建时保留该目录。GitHub Pages 从 main 分支的 docs 目录提供网站。
 - [DriveTrace](DriveTrace/README.md)、[LogWindow](LogWindow/README.md) 与 [入门工程](starter/README.txt) 是可下载的参考材料。需要在本地构建原生模块时，请按各目录说明准备工具链。
 
