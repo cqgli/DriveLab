@@ -16,6 +16,7 @@ jobs:
           node -e "new (require('node:vm').Script)(require('node:fs').readFileSync('docs/index.html', 'utf8').split('<script>')[1].split('</script>')[0])"
       - name: Check training solutions and known defects
         run: |
+          node test-editor.cjs
           node test-course.cjs
           g++ -std=c++17 build/test-course.cpp -o build/test-course
           ./build/test-course

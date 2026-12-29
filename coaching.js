@@ -114,6 +114,7 @@ function practice11(k){
   const trace=document.createElement('div');
   log.after(trace);
   area.value=bank10.drafts[slot]??example13(k,true);
+  bindEditor15(area,()=>btn.click());
   area.oninput=()=>{trace.replaceChildren();bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
   log.textContent=bank10.passed[slot]?'填空通过':'请补充缺失的表达式或语句。';
   btn.onclick=()=>{

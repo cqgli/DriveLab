@@ -1,0 +1,28 @@
+.editor15{--gutter15:4ch;--font15:16px/26px Consolas,"Courier New",monospace;--pad15:13px;color:#e5f2ff;background:#101f37;overflow:hidden;border-radius:0 0 12px 12px;min-width:0}
+.frame15{position:relative;font:var(--font15);min-width:0;isolation:isolate}
+.editor15 .nums15,.editor15 .paint15,.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){
+  font:var(--font15);tab-size:4;letter-spacing:normal;word-spacing:normal;text-align:left;text-indent:0;white-space:pre;overflow-wrap:normal;word-break:normal;font-variant-ligatures:none;font-kerning:none;text-transform:none;direction:ltr;
+}
+.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){
+  position:relative;display:block;z-index:2;width:100%;margin:0;overflow:auto;resize:vertical;border:0;border-radius:0;background:transparent;color:transparent;caret-color:#fff;padding:var(--pad15) var(--pad15) var(--pad15) calc(var(--gutter15) + var(--pad15));outline-offset:-2px;outline-color:#619aff;min-height:145px
+}
+.editor15 textarea::selection{background:rgba(73,145,232,.48);color:transparent}
+.editor15 textarea::placeholder{color:#9db0c9}
+.editor15 .viewport15{position:absolute;inset:0 0 0 var(--gutter15);overflow:hidden;pointer-events:none;z-index:0}
+.editor15 .paint15{padding:var(--pad15);width:max-content;min-width:100%;color:#e5f2ff}
+.editor15 .nums15{position:absolute;inset:0 auto 0 0;width:var(--gutter15);text-align:right;padding:var(--pad15) 9px var(--pad15) 0;overflow:hidden;color:#7f98b7;border-right:1px solid #273c58;background:#0e1c32;pointer-events:none;user-select:none}
+.nums15 .current15{color:white;font-weight:600}
+.paint15 .comment15{color:#8fca9c}.paint15 .keyword15{color:#c3a7ff}.paint15 .type15{color:#77cdf5}.paint15 .call15{color:#ffda92}.paint15 .number15{color:#a5dcee}.paint15 .string15{color:#ffb892}
+.editor15 .bar15{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 14px;border-top:1px solid #32435e;background:#182c48;font-size:13px;line-height:1.6;color:#c3d5eb}
+.editor15 .bar15 button{color:#dbeaff;font:inherit;padding:3px 1px}
+.editor15 .bar15 button:hover,.editor15 .bar15 button:focus-visible{color:white;text-decoration:underline}
+.editor15 .position15{margin-right:auto;font-variant-numeric:tabular-nums}
+.editor15 .help15{background:#203854;color:#e1eefe;font-size:14px;line-height:1.8;padding:10px 14px}
+.editor15.plain15 .bar15 button,.editor15.plain15 .help15,.editor15:has(textarea:read-only) .bar15 button{display:none}
+.editor15.ime15 .viewport15{visibility:hidden}
+.editor15.ime15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){color:#e5f2ff}
+#fillHost11 .editor15{border-radius:9px;margin:7px 0}
+#fillHost11 .editor15 .frame15 textarea.mini11{margin:0;height:275px;background:transparent;color:transparent;border:0;border-radius:0;padding:var(--pad15) var(--pad15) var(--pad15) calc(var(--gutter15) + var(--pad15));font:var(--font15);white-space:pre}
+#fillHost11 .editor15.ime15 .frame15 textarea.mini11{color:#e5f2ff}
+@media(max-width:650px){.editor15{--font15:15px/24px Consolas,"Courier New",monospace;--pad15:9px}.editor15 .bar15{gap:2px 9px;padding:6px 8px}}
+@media(forced-colors:active){.editor15 .viewport15{display:none}.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){color:CanvasText!important;caret-color:CanvasText}}

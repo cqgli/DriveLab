@@ -227,12 +227,14 @@ function studio11(k){
   const missing=ids.filter(id=>!bank10.passed[id]);
   result.innerHTML=missing.length?'请先通过单题　'+missing.map(i=>`<a href="#judge-${i}">${filename(i)}</a>`).join(' / '):valid11(k)?'本版本已通过联测 · '+esc(String(school11.gates[k])):'准备好后运行整组样本。请确保上游阶段与本阶段都已经写入代码。'
  }
+ const refreshEditor=bindEditor15(area,()=>{if(!busy10)run.click()});
  function change(i){
   if(busy10)unload10();standalone=i==='own';run.textContent=standalone?'独立程序验收':'运行模块联测';update();
   const unit=$('unit11');
   $('fileName11').textContent=filename(i);area.readOnly=i==='main';
   document.querySelectorAll('[data-file]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.file===i));
   area.value=i==='main'?main11(k):i==='parse'?parse11():i==='own'?school11.files['own-'+k]||'':i==='extra'?school11.files[k]||'':code11(i);
+  refreshEditor(i==='extra'?'text':'cpp');
   area.placeholder=i==='own'?'从空白开始写一个完整的 C++17 程序，包含 main，通过标准输入输出处理下方全部样本，可直接运行独立验收。':i==='extra'?'在这里保存本阶段的 Linux / 硬件实现、配置或脚本。随工程导出。':'';
   unit.hidden=!ids.includes(i);unit.href='#judge-'+i;unit.textContent='单题评测';
   area.oninput=()=>{

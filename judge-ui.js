@@ -130,10 +130,10 @@ function bind10(k,inline=false,mode='normal'){
  }
  auto.onchange=()=>{bank10.auto=auto.checked;save10();clearTimeout(delay10);if(!auto.checked&&status.textContent==='等待停笔…')message('')};
  area.oninput=changed;
- area.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');changed()}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!busy10){e.preventDefault();submit()}};
+ const refreshEditor=bindEditor15(area,()=>{if(!busy10)submit()});
  button.onclick=submit;
  $('get10').onclick=()=>download(k+'.cpp',area.value+q.driver);
- $('reset10').onclick=()=>{if(area.value===q.code||confirm('恢复初始模板会替换本题草稿，确认恢复？')){area.value=q.code;changed();clearTimeout(delay10);message('已恢复模板')}};
+ $('reset10').onclick=()=>{if(area.value===q.code||confirm('恢复初始模板会替换本题草稿，确认恢复？')){area.value=q.code;refreshEditor();changed();clearTimeout(delay10);message('已恢复模板')}};
 }
 function mount10(id){
  const k=small10[id],r=row9(id);

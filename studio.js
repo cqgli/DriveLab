@@ -89,8 +89,8 @@ function renderStudio(){
      saveLab();$('copyHint').textContent='';$('labFeedback').textContent='';$('labNext').replaceChildren();$('labResult').value='';$('fallback').replaceChildren()
  }
  area.oninput=changed;
- area.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');changed()}};
- $('resetLab').onclick=()=>{if(area.value===start||confirm('还原本练习的初始模板？'+(n<3?'前三关共用同一份草稿。':''))){area.value=start;changed()}};
+ const refreshEditor=bindEditor15(area,lang==='C++'?()=>{if(!busy10)document.querySelector('.labActions .primary')?.click()}:null,lang==='C++'?'cpp':'py');
+ $('resetLab').onclick=()=>{if(area.value===start||confirm('还原本练习的初始模板？'+(n<3?'前三关共用同一份草稿。':''))){area.value=start;refreshEditor();changed()}};
  $('copyLab').onclick=async()=>{
     try{await navigator.clipboard.writeText(full());$('copyHint').textContent='已复制，请打开编译器并粘贴。'}
     catch{const tmp=document.createElement('textarea');tmp.readOnly=true;tmp.value=full();$('fallback').replaceChildren(tmp);tmp.select();$('copyHint').textContent='完整代码已选中，请手动复制。'}

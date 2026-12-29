@@ -312,6 +312,35 @@ footer{flex-wrap:wrap;font-size:14px;gap:14px}footer a{font-size:14px}
 .trace14 button[hidden]{display:none}
 
 .walk12{border-bottom:1px solid var(--border);padding:0 0 12px;margin:0 0 18px}.walk12 .pills11,.block11 details .pills11{margin:14px 0}.walk12 p{margin:7px 0 0}.pills11 a.active12{background:#225bfa;color:#fff}#ticker12{font-size:19px;font-variant-numeric:tabular-nums;color:#1249ce;padding-bottom:18px}.block11 .row11 a+.row11{margin-top:5px}.block11 .row11 a{font-size:15px}.block11 .workRow11 small{font-size:14px}.native12 code{overflow-wrap:anywhere}.native12 pre{white-space:pre-wrap}.native12 input[type=file]{max-width:100%}.native12 .soft{display:inline-flex;align-items:center}.native12 small{display:block;margin:10px 0}.native12 .line{margin:15px 0}.native12 details{border-bottom:0}.native12 summary{color:#144ead}#reportNative12,#gitStatus12{white-space:pre-wrap;color:#16479f;margin-top:10px}@media(max-width:640px){.native12 .actions{flex-wrap:wrap}.todayGrid11 .workRow11{grid-template-columns:32px minmax(0,1fr) auto}.block11 .row11 a:first-child{min-width:100%}}
+
+.editor15{--gutter15:4ch;--font15:16px/26px Consolas,"Courier New",monospace;--pad15:13px;color:#e5f2ff;background:#101f37;overflow:hidden;border-radius:0 0 12px 12px;min-width:0}
+.frame15{position:relative;font:var(--font15);min-width:0;isolation:isolate}
+.editor15 .nums15,.editor15 .paint15,.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){
+  font:var(--font15);tab-size:4;letter-spacing:normal;word-spacing:normal;text-align:left;text-indent:0;white-space:pre;overflow-wrap:normal;word-break:normal;font-variant-ligatures:none;font-kerning:none;text-transform:none;direction:ltr;
+}
+.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){
+  position:relative;display:block;z-index:2;width:100%;margin:0;overflow:auto;resize:vertical;border:0;border-radius:0;background:transparent;color:transparent;caret-color:#fff;padding:var(--pad15) var(--pad15) var(--pad15) calc(var(--gutter15) + var(--pad15));outline-offset:-2px;outline-color:#619aff;min-height:145px
+}
+.editor15 textarea::selection{background:rgba(73,145,232,.48);color:transparent}
+.editor15 textarea::placeholder{color:#9db0c9}
+.editor15 .viewport15{position:absolute;inset:0 0 0 var(--gutter15);overflow:hidden;pointer-events:none;z-index:0}
+.editor15 .paint15{padding:var(--pad15);width:max-content;min-width:100%;color:#e5f2ff}
+.editor15 .nums15{position:absolute;inset:0 auto 0 0;width:var(--gutter15);text-align:right;padding:var(--pad15) 9px var(--pad15) 0;overflow:hidden;color:#7f98b7;border-right:1px solid #273c58;background:#0e1c32;pointer-events:none;user-select:none}
+.nums15 .current15{color:white;font-weight:600}
+.paint15 .comment15{color:#8fca9c}.paint15 .keyword15{color:#c3a7ff}.paint15 .type15{color:#77cdf5}.paint15 .call15{color:#ffda92}.paint15 .number15{color:#a5dcee}.paint15 .string15{color:#ffb892}
+.editor15 .bar15{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 14px;border-top:1px solid #32435e;background:#182c48;font-size:13px;line-height:1.6;color:#c3d5eb}
+.editor15 .bar15 button{color:#dbeaff;font:inherit;padding:3px 1px}
+.editor15 .bar15 button:hover,.editor15 .bar15 button:focus-visible{color:white;text-decoration:underline}
+.editor15 .position15{margin-right:auto;font-variant-numeric:tabular-nums}
+.editor15 .help15{background:#203854;color:#e1eefe;font-size:14px;line-height:1.8;padding:10px 14px}
+.editor15.plain15 .bar15 button,.editor15.plain15 .help15,.editor15:has(textarea:read-only) .bar15 button{display:none}
+.editor15.ime15 .viewport15{visibility:hidden}
+.editor15.ime15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){color:#e5f2ff}
+#fillHost11 .editor15{border-radius:9px;margin:7px 0}
+#fillHost11 .editor15 .frame15 textarea.mini11{margin:0;height:275px;background:transparent;color:transparent;border:0;border-radius:0;padding:var(--pad15) var(--pad15) var(--pad15) calc(var(--gutter15) + var(--pad15));font:var(--font15);white-space:pre}
+#fillHost11 .editor15.ime15 .frame15 textarea.mini11{color:#e5f2ff}
+@media(max-width:650px){.editor15{--font15:15px/24px Consolas,"Courier New",monospace;--pad15:9px}.editor15 .bar15{gap:2px 9px;padding:6px 8px}}
+@media(forced-colors:active){.editor15 .viewport15{display:none}.editor15 .frame15 textarea:is(#code10,#labCode,#editor11,.mini11){color:CanvasText!important;caret-color:CanvasText}}
 </style>
 </head>
 <body>
@@ -1587,8 +1616,8 @@ function renderStudio(){
      saveLab();$('copyHint').textContent='';$('labFeedback').textContent='';$('labNext').replaceChildren();$('labResult').value='';$('fallback').replaceChildren()
  }
  area.oninput=changed;
- area.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');changed()}};
- $('resetLab').onclick=()=>{if(area.value===start||confirm('还原本练习的初始模板？'+(n<3?'前三关共用同一份草稿。':''))){area.value=start;changed()}};
+ const refreshEditor=bindEditor15(area,lang==='C++'?()=>{if(!busy10)document.querySelector('.labActions .primary')?.click()}:null,lang==='C++'?'cpp':'py');
+ $('resetLab').onclick=()=>{if(area.value===start||confirm('还原本练习的初始模板？'+(n<3?'前三关共用同一份草稿。':''))){area.value=start;refreshEditor();changed()}};
  $('copyLab').onclick=async()=>{
     try{await navigator.clipboard.writeText(full());$('copyHint').textContent='已复制，请打开编译器并粘贴。'}
     catch{const tmp=document.createElement('textarea');tmp.readOnly=true;tmp.value=full();$('fallback').replaceChildren(tmp);tmp.select();$('copyHint').textContent='完整代码已选中，请手动复制。'}
@@ -2480,6 +2509,290 @@ problem10('e09','网关重发去重','输入 n 和 n 行记录，每条用空格
 problem10('e10','联调核对序号','输入记录数与同一来源、同一会话的序号，序号从 0 开始，最大为 65535。忽略到达顺序。依次返回不同序号数、重复条数、0 到最大序号之间缺少的数量。空流均为 0。','vector<int> audit(const vector<int>& seq)',vecInput10+'auto result=audit(a);'+print10,[['4 0 1 1 3','3 1 1'],['0','0 0 0'],['3 2 2 2','1 2 2'],['3 3 1 0','3 0 1'],['2 0 65535','2 0 65534']],'return {};','#include <set>\n');
 
 
+// Keep the native textarea for selection, IME, undo, accessibility and grading.
+// The highlighter is a read-only mirror. No markup from a draft is executed.
+const indent15='    ';
+const pairs15={'(':')','[':']','{':'}','"':'"',"'":"'"};
+const keywords15=new Set(('alignas alignof auto bool break case catch char class const constexpr consteval constinit const_cast continue decltype default delete do double dynamic_cast else enum explicit extern false float for friend goto if inline int long mutable namespace new noexcept nullptr operator override private protected public register reinterpret_cast return short signed sizeof static static_assert static_cast struct switch template this throw true try typedef typename union unsigned using virtual void volatile while and or not '+
+  'def elif in import from as None True False lambda raise except pass with yield is').split(' '));
+
+function lex15(code,lang,emit=()=>{}) {
+  let i=0,state='',start=0,delimiter='';
+  const py=lang==='py';
+  while(i<code.length){
+    const ch=code[i],next=code[i+1];
+    start=i;
+    let type='';
+    if((py && ch==='#') || (!py && ch==='/' && next==='/')){
+      const end=code.indexOf('\n',i);
+      type='comment';
+      i=end<0?code.length:end;
+      if(end<0)state='line';
+    }else if(!py && ch==='/' && next==='*'){
+      const end=code.indexOf('*/',i+2);
+      type='comment';
+      i=end<0?code.length:end+2;
+      if(end<0)state='block';
+    }else if(!py && ch==='R' && next==='"' && /^R"[^\\()\s]{0,16}\(/.test(code.slice(i,i+20))){
+      const open=code.indexOf('(',i+2),close=')'+code.slice(i+2,open)+'"';
+      const end=code.indexOf(close,open+1);
+      type='string';i=end<0?code.length:end+close.length;
+      if(end<0)state='raw';
+    }else if(ch==='"'||ch==="'"){
+      delimiter=ch;type='string';i++;
+      state='quote';
+      while(i<code.length){
+        const x=code[i++];
+        if(x==='\\'){if(i<code.length)i++;continue}
+        if(x===ch||x==='\n'){state='';break}
+      }
+    }else if(/[a-zA-Z_]/.test(ch)){
+      i++;while(i<code.length && /[\w]/.test(code[i]))i++;
+      const name=code.slice(start,i);
+      if(keywords15.has(name))type='keyword';
+      else if(next && code[i]==='(')type='call';
+      else if(name==='std'||name==='include')type='type';
+    }else if(/\d/.test(ch)){
+      i++;while(i<code.length && /[\w.']/.test(code[i]))i++;
+      type='number';
+    }else i++;
+    if(type)emit(type,start,i);
+  }
+  return {state,start,delimiter};
+}
+
+function lines15(value,a,b,mode,lang){
+  const start=a?value.lastIndexOf('\n',a-1)+1:0;
+  const last=b>a && value[b-1]==='\n'?b-1:b;
+  const limit=value.indexOf('\n',last);
+  const end=limit<0?value.length:limit;
+  const lines=value.slice(start,end).split('\n');
+  const token=lang==='py'?'#':'//';
+  const visible=lines.filter(s=>s.trim());
+  const remove=visible.length && visible.every(s=>s.trimStart().startsWith(token));
+  const margin=visible.length?visible.reduce((n,s)=>Math.min(n,s.search(/\S/)),Infinity):lines[0].length;
+  let pos=start,from=a,to=b;
+  const text=lines.map(line=>{
+    let cut=0,add='',offset=0;
+    if(mode==='indent')add=indent15;
+    if(mode==='outdent')cut=(line.match(/^(?:\t| {1,4})/)||[''])[0].length;
+    if(mode==='comment' && (line.trim()||lines.length===1)){
+      if(remove){
+        offset=line.search(/\S/);
+        cut=token.length+Number(line[offset+token.length]===' ');
+      }else{offset=margin;add=token+' '}
+    }
+    const at=pos+offset;
+    const delta=x=>x<at?0:add.length-Math.min(cut,x-at);
+    from+=delta(a);to+=delta(b);
+    pos+=line.length+1;
+    return line.slice(0,offset)+add+line.slice(offset+cut);
+  }).join('\n');
+  return {start,end,text,from,to};
+}
+
+function edit15(value,a,b,key,lang='cpp'){
+  const before=value.slice(0,a),tail=value.slice(b),selection=value.slice(a,b);
+  const line=before.slice(before.lastIndexOf('\n')+1);
+  const pad=line.match(/^[ \t]*/)[0],prev=before.at(-1),next=tail[0];
+  const change=(text,caret=text.length,start=a,end=b)=>({start,end,text,from:start+caret,to:start+caret});
+  const surround=(left,right)=>({start:a,end:b,text:left+selection+right,from:a+left.length,to:b+left.length});
+  if(key==='comment'||key==='outdent'||key==='indent')return lines15(value,a,b,key,lang);
+  if(key==='block'){
+    if(lang!=='cpp')return null;
+    const wrapped=selection.startsWith('/*')&&selection.endsWith('*/');
+    if(wrapped && selection.length>=4)return {start:a,end:b,text:selection.slice(2,-2),from:a,to:b-4};
+    if(before.endsWith('/*') && tail.startsWith('*/'))return {start:a-2,end:b+2,text:selection,from:a-2,to:b-2};
+    if(selection.includes('*/'))return null;
+    return surround('/*','*/');
+  }
+  if(key==='Tab'){
+    if(a!==b)return lines15(value,a,b,'indent',lang);
+    const col=line.replace(/\t/g,indent15).length;
+    return change(' '.repeat(4-col%4));
+  }
+  const {state,start,delimiter}=lex15(before,lang);
+  if(key==='Enter'){
+    if(state==='line' && !before.slice(0,start).split('\n').at(-1).trim()){
+      const body=before.slice(start);
+      const marker=body.match(lang==='py'?/^#+[ \t]*/:/^\/{2,}!?[ \t]*/)[0];
+      if(!body.slice(marker.length).trim() && !tail.split('\n')[0].trim())return change('',0,start,b);
+      return change('\n'+pad+marker.trimEnd()+' ');
+    }
+    if(state==='block'){
+      const base=before.slice(0,start).split('\n').at(-1).match(/^[ \t]*/)[0];
+      const prefix='\n'+base+' * ';
+      const close=tail.match(/^[ \t]*\*\//);
+      if(close)return change(prefix+'\n'+base+' ',prefix.length,a,b+close[0].length-2);
+      if(!tail.includes('*/') && /^\/\*\*?\s*$/.test(before.slice(start)))return change(prefix+'\n'+base+' */',prefix.length);
+      return change(prefix);
+    }
+    if(state==='raw'||state==='quote')return change('\n'+pad);
+    if(lang==='cpp' && /^\s*\*\/\s*$/.test(line) && pad.endsWith(' '))return change('\n'+pad.slice(1));
+    let code=line;
+    if(state==='line')code=before.slice(0,start).split('\n').at(-1);
+    const open=code.trimEnd().at(-1);
+    const extra=(!!open && '({['.includes(open)) || (lang==='py'&&open===':');
+    const prefix='\n'+pad+(extra?indent15:'');
+    if(extra && pairs15[open] && tail.trimStart().startsWith(pairs15[open]) && /^[ \t]*[}\])]/.test(tail)){
+      return change(prefix+'\n'+pad,prefix.length,a,b+tail.match(/^[ \t]*/)[0].length);
+    }
+    return change(prefix);
+  }
+  if(key==='Backspace'){
+    if(a!==b)return null;
+    if(next && Object.hasOwn(pairs15,prev) && pairs15[prev]===next && (!state || (state==='quote' && start===a-1)))return change('',0,a-1,b+1);
+    if(line && !line.trim() && prev===' ')return change('',0,a-(line.match(/ +$/)[0].length%4||4),a);
+    return null;
+  }
+  if(state==='line'||state==='block'||state==='raw')return null;
+  if(state==='quote' && (key!==delimiter || /(?:^|[^\\])(?:\\\\)*\\$/.test(before)))return null;
+  if(a===b && key===next && ')]}\'"'.includes(key))return {move:b+1};
+  if(a===b && ')]}'.includes(key) && !line.trim() && pad.endsWith(indent15)){
+    const closing=/^[ \t]*\n([ \t]*)([}\])])/.exec(tail);
+    if(closing && closing[2]===key && closing[1]===pad.slice(0,-4)){
+      return change(key,1,a-4,b+closing[0].length);
+    }
+    return change(key,1,a-4,b);
+  }
+  if(!state && Object.hasOwn(pairs15,key)){
+    if(a!==b)return surround(key,pairs15[key]);
+    if((key==='"'||key==="'") && /\w/.test(prev||'') && !/(?:^|\W)(?:u8|u|U|L)$/.test(before))return null;
+    if(!next || /[\s;,.:)\]}]/.test(next))return surround(key,pairs15[key]);
+  }
+  return null;
+}
+
+function bindEditor15(area,run,lang='cpp'){
+  const shell=document.createElement('div');
+  shell.className='editor15';
+  shell.innerHTML=`<div class="frame15"><div class="nums15" aria-hidden="true"></div><div class="viewport15" aria-hidden="true"><div class="paint15"></div></div></div>
+    <div class="bar15"><span class="position15"></span><button type="button" data-action="comment" title="Ctrl + /">注释</button><button type="button" data-action="indent" title="Tab">缩进</button><button type="button" data-action="outdent" title="Shift + Tab">减少缩进</button><button type="button" data-action="help" aria-expanded="false">快捷键</button></div>
+    <div class="help15" hidden></div>`;
+  area.before(shell);
+  const get=s=>shell.querySelector(s),frame=get('.frame15'),view=get('.viewport15'),paint=get('.paint15'),nums=get('.nums15');
+  frame.append(area);
+  area.wrap='off';
+  area.setAttribute('autocapitalize','off');
+  area.setAttribute('autocomplete','off');
+  area.setAttribute('autocorrect','off');
+  area.spellcheck=false;
+  let cached=null,active=-1,escapeTab=false,composing=false;
+  function scroll(){
+    paint.style.transform='translate('+-area.scrollLeft+'px,'+-area.scrollTop+'px)';
+    nums.scrollTop=area.scrollTop;
+  }
+  function position(){
+    const caret=area.selectionDirection==='backward'?area.selectionStart:area.selectionEnd;
+    const left=area.value.slice(0,caret),row=left.split('\n').length;
+    const column=left.slice(left.lastIndexOf('\n')+1).replace(/\t/g,indent15).length+1;
+    get('.position15').textContent='行 '+row+'，列 '+column;
+    if(active!==row){
+      nums.children[active-1]?.classList.remove('current15');
+      nums.children[row-1]?.classList.add('current15');
+      active=row;
+    }
+    scroll();
+  }
+  function refresh(nextLang=lang){
+    if(nextLang!==lang)cached=null;
+    lang=nextLang;
+    const code=area.value;
+    if(cached!==code){
+      cached=code;
+      const total=code.split('\n').length;
+      if(total!==nums.childElementCount){
+        nums.replaceChildren();
+        const fragment=document.createDocumentFragment();
+        for(let n=1;n<=total;n++){
+          const node=document.createElement('div');
+          node.textContent=n;
+          fragment.append(node);
+        }
+        nums.append(fragment);active=-1;
+        shell.style.setProperty('--gutter15',Math.max(4,String(total).length+2)+'ch');
+      }
+      const parts=document.createDocumentFragment();
+      let last=0;
+      if(lang!=='text' && code.length<80000)lex15(code,lang,(type,start,end)=>{
+        if(start>last)parts.append(code.slice(last,start));
+        const span=document.createElement('span');
+        span.className=type+'15';span.textContent=code.slice(start,end);
+        parts.append(span);last=end;
+      });
+      parts.append(code.slice(last)+'\n');
+      paint.replaceChildren(parts);
+    }
+    shell.classList.toggle('plain15',lang==='text');
+    get('.help15').textContent='Enter 自动缩进并续写注释，空注释行再按一次结束。Tab 缩进，Shift + Tab 反向缩进，Ctrl + / 切换行注释。'+(lang==='cpp'?'Shift + Alt + A 切换块注释。':'')+(run?'Ctrl + Enter 运行。':'')+'Esc 后按 Tab 离开编辑器。Mac 可用 ⌘ 代替 Ctrl。';
+    position();
+  }
+  function apply(key){
+    if(area.readOnly||area.disabled||lang==='text'||composing)return false;
+    const edit=edit15(area.value,area.selectionStart,area.selectionEnd,key,lang);
+    if(!edit)return false;
+    if(edit.move!==undefined){area.setSelectionRange(edit.move,edit.move);position();return true}
+    const {start,end,text,from,to}=edit;
+    if(area.value.slice(start,end)===text)return true;
+    const direction=area.selectionDirection;
+    const old=area.value;
+    area.setSelectionRange(start,end);
+    // Chromium's native editing transaction preserves the textarea undo stack.
+    // Other engines can still save, validate and select the changed range.
+    try{document.execCommand(text?'insertText':'delete',false,text)}catch{}
+    if(area.value===old){
+      area.setRangeText(text,start,end,'end');
+      area.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    area.setSelectionRange(from,to,direction);
+    const row=area.value.slice(0,to).split('\n').length;
+    const h=parseFloat(getComputedStyle(area).lineHeight);
+    const top=(row-1)*h;
+    if(top<area.scrollTop)area.scrollTop=top;
+    else if(top+h>area.scrollTop+area.clientHeight-24)area.scrollTop=top+h+24-area.clientHeight;
+    position();
+    return true;
+  }
+  area.addEventListener('keydown',e=>{
+    if(e.isComposing || composing || e.keyCode===229 || area.readOnly || area.disabled || e.defaultPrevented)return;
+    const mod=e.ctrlKey||e.metaKey;
+    if(mod && e.key==='Enter' && run){e.preventDefault();run();return}
+    if(lang==='text')return;
+    if(e.key==='Escape'){escapeTab=true;return}
+    if(escapeTab && e.key!=='Shift'){escapeTab=false;if(e.key==='Tab')return}
+    let key=e.key;
+    if(mod && (e.code==='Slash'||key==='/') && !e.altKey)key='comment';
+    else if(e.altKey&&e.shiftKey&&e.code==='KeyA')key='block';
+    else if(mod||e.altKey)return;
+    else if(key==='Tab'&&e.shiftKey)key='outdent';
+    else if(!['Tab','Enter','Backspace'].includes(key) && !(key.length===1 && '()[]{}\'"'.includes(key)))return;
+    if(apply(key))e.preventDefault();
+  });
+  area.addEventListener('compositionstart',()=>{composing=true;shell.classList.add('ime15')});
+  area.addEventListener('compositionend',()=>{composing=false;shell.classList.remove('ime15');refresh()});
+  area.addEventListener('beforeinput',e=>{
+    if(e.cancelable && !e.isComposing && e.inputType==='insertLineBreak' && apply('Enter'))e.preventDefault();
+  });
+  area.addEventListener('input',()=>refresh());
+  area.addEventListener('blur',()=>{escapeTab=false});
+  area.addEventListener('scroll',scroll);
+  for(const ev of ['focus','keyup','click','select','selectionchange'])area.addEventListener(ev,position);
+  for(const button of shell.querySelectorAll('[data-action]')){
+    button.onmousedown=e=>e.preventDefault();
+    button.onclick=()=>{
+      const action=button.dataset.action;
+      if(action==='help'){
+        const help=get('.help15');
+        help.hidden=!help.hidden;
+        button.setAttribute('aria-expanded',String(!help.hidden));return;
+      }
+      area.focus({preventScroll:true});apply(action);
+    };
+  }
+  refresh();
+  return refresh;
+}
+
 const key10='drivelab-cpp-v1';
 let bank10={drafts:{},passed:{},auto:false},worker10=null,busy10=null,delay10=0,limit10=0,idle10=0;
 try{const raw=JSON.parse(localStorage.getItem(key10));if(raw?.passed&&raw.drafts)bank10=raw}catch{}
@@ -2612,10 +2925,10 @@ function bind10(k,inline=false,mode='normal'){
  }
  auto.onchange=()=>{bank10.auto=auto.checked;save10();clearTimeout(delay10);if(!auto.checked&&status.textContent==='等待停笔…')message('')};
  area.oninput=changed;
- area.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');changed()}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!busy10){e.preventDefault();submit()}};
+ const refreshEditor=bindEditor15(area,()=>{if(!busy10)submit()});
  button.onclick=submit;
  $('get10').onclick=()=>download(k+'.cpp',area.value+q.driver);
- $('reset10').onclick=()=>{if(area.value===q.code||confirm('恢复初始模板会替换本题草稿，确认恢复？')){area.value=q.code;changed();clearTimeout(delay10);message('已恢复模板')}};
+ $('reset10').onclick=()=>{if(area.value===q.code||confirm('恢复初始模板会替换本题草稿，确认恢复？')){area.value=q.code;refreshEditor();changed();clearTimeout(delay10);message('已恢复模板')}};
 }
 function mount10(id){
  const k=small10[id],r=row9(id);
@@ -2768,6 +3081,7 @@ function practice11(k){
   const trace=document.createElement('div');
   log.after(trace);
   area.value=bank10.drafts[slot]??example13(k,true);
+  bindEditor15(area,()=>btn.click());
   area.oninput=()=>{trace.replaceChildren();bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
   log.textContent=bank10.passed[slot]?'填空通过':'请补充缺失的表达式或语句。';
   btn.onclick=()=>{
@@ -3024,12 +3338,14 @@ function studio11(k){
   const missing=ids.filter(id=>!bank10.passed[id]);
   result.innerHTML=missing.length?'请先通过单题　'+missing.map(i=>`<a href="#judge-${i}">${filename(i)}</a>`).join(' / '):valid11(k)?'本版本已通过联测 · '+esc(String(school11.gates[k])):'准备好后运行整组样本。请确保上游阶段与本阶段都已经写入代码。'
  }
+ const refreshEditor=bindEditor15(area,()=>{if(!busy10)run.click()});
  function change(i){
   if(busy10)unload10();standalone=i==='own';run.textContent=standalone?'独立程序验收':'运行模块联测';update();
   const unit=$('unit11');
   $('fileName11').textContent=filename(i);area.readOnly=i==='main';
   document.querySelectorAll('[data-file]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.file===i));
   area.value=i==='main'?main11(k):i==='parse'?parse11():i==='own'?school11.files['own-'+k]||'':i==='extra'?school11.files[k]||'':code11(i);
+  refreshEditor(i==='extra'?'text':'cpp');
   area.placeholder=i==='own'?'从空白开始写一个完整的 C++17 程序，包含 main，通过标准输入输出处理下方全部样本，可直接运行独立验收。':i==='extra'?'在这里保存本阶段的 Linux / 硬件实现、配置或脚本。随工程导出。':'';
   unit.hidden=!ids.includes(i);unit.href='#judge-'+i;unit.textContent='单题评测';
   area.oninput=()=>{
