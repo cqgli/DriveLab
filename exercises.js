@@ -2,7 +2,7 @@
 const problems10={};
 function problem10(id,name,desc,signature,driver,cases,starter='return 0;',headers=''){
  const code='#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\n#include <limits>\n'+headers+'using namespace std;\n\n'+signature+' {\n    // TODO 在这里写你的实现\n    '+starter+'\n}\n';
- problems10[id]={id,name,desc,code,driver:'\n#line 1 "tests.cpp"\nint main(){\n    '+driver+'\n}\n',cases:cases.map(([input,want])=>[String(input),String(want)])}
+ problems10[id]={id,name,desc,code,driver:'\n#line 1 "tests.cpp"\n#include <iostream>\n#include <string>\n#include <vector>\nint main(){\n    using std::cin;\n    using std::cout;\n    using std::string;\n    using std::vector;\n    '+driver.replace('result=messages(', 'result=::messages(')+'\n}\n',cases:cases.map(([input,want])=>[String(input),String(want)])}
 }
 const vecInput10='int n; cin>>n; vector<int> a(n); for(int& x:a) cin>>x; ';
 const print10='for(auto x:result) cout<<x<<" ";';

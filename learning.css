@@ -53,3 +53,10 @@ nav .tab{white-space:nowrap}
 
 
 footer{flex-wrap:wrap;font-size:14px;gap:14px}footer a{font-size:14px}
+#why11.reviewPass13:not(:empty){background:#e7f5ef;color:#145943}
+#why11 p{margin:7px 0;color:inherit;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+#why11 pre{margin:10px 0;max-height:130px;white-space:pre-wrap;overflow-wrap:anywhere}
+#why11 button{margin:6px 8px 0 0;padding:7px 12px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+#why11 button:hover{background:#ffffff90}
+#why11 button:disabled{cursor:wait;opacity:.65}
+#why11 strong{display:block;overflow-wrap:anywhere}

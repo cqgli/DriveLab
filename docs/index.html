@@ -297,6 +297,13 @@ nav .tab{white-space:nowrap}
 
 
 footer{flex-wrap:wrap;font-size:14px;gap:14px}footer a{font-size:14px}
+#why11.reviewPass13:not(:empty){background:#e7f5ef;color:#145943}
+#why11 p{margin:7px 0;color:inherit;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+#why11 pre{margin:10px 0;max-height:130px;white-space:pre-wrap;overflow-wrap:anywhere}
+#why11 button{margin:6px 8px 0 0;padding:7px 12px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+#why11 button:hover{background:#ffffff90}
+#why11 button:disabled{cursor:wait;opacity:.65}
+#why11 strong{display:block;overflow-wrap:anywhere}
 
 .walk12{border-bottom:1px solid var(--border);padding:0 0 12px;margin:0 0 18px}.walk12 .pills11,.block11 details .pills11{margin:14px 0}.walk12 p{margin:7px 0 0}.pills11 a.active12{background:#225bfa;color:#fff}#ticker12{font-size:19px;font-variant-numeric:tabular-nums;color:#1249ce;padding-bottom:18px}.block11 .row11 a+.row11{margin-top:5px}.block11 .row11 a{font-size:15px}.block11 .workRow11 small{font-size:14px}.native12 code{overflow-wrap:anywhere}.native12 pre{white-space:pre-wrap}.native12 input[type=file]{max-width:100%}.native12 .soft{display:inline-flex;align-items:center}.native12 small{display:block;margin:10px 0}.native12 .line{margin:15px 0}.native12 details{border-bottom:0}.native12 summary{color:#144ead}#reportNative12,#gitStatus12{white-space:pre-wrap;color:#16479f;margin-top:10px}@media(max-width:640px){.native12 .actions{flex-wrap:wrap}.todayGrid11 .workRow11{grid-template-columns:32px minmax(0,1fr) auto}.block11 .row11 a:first-child{min-width:100%}}
 </style>
@@ -2429,7 +2436,7 @@ $('resume').onclick=()=>{const prev=latest9();visit9(finished9(prev)?resume9(row
 const problems10={};
 function problem10(id,name,desc,signature,driver,cases,starter='return 0;',headers=''){
  const code='#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\n#include <limits>\n'+headers+'using namespace std;\n\n'+signature+' {\n    // TODO 在这里写你的实现\n    '+starter+'\n}\n';
- problems10[id]={id,name,desc,code,driver:'\n#line 1 "tests.cpp"\nint main(){\n    '+driver+'\n}\n',cases:cases.map(([input,want])=>[String(input),String(want)])}
+ problems10[id]={id,name,desc,code,driver:'\n#line 1 "tests.cpp"\n#include <iostream>\n#include <string>\n#include <vector>\nint main(){\n    using std::cin;\n    using std::cout;\n    using std::string;\n    using std::vector;\n    '+driver.replace('result=messages(', 'result=::messages(')+'\n}\n',cases:cases.map(([input,want])=>[String(input),String(want)])}
 }
 const vecInput10='int n; cin>>n; vector<int> a(n); for(int& x:a) cin>>x; ';
 const print10='for(auto x:result) cout<<x<<" ";';
@@ -2494,7 +2501,7 @@ function run10(source,inputs,progress,finish){
  }
  try{
   const cold=!worker10;
-  if(!worker10)worker10=new Worker('./clang22/judge.js?v=11',{type:'module'});
+  if(!worker10)worker10=new Worker('./clang22/judge.js?v=13',{type:'module'});
   busy10=worker10;
   progress(cold?'正在启动编译器，首次加载约 27 MB…':'正在编译 C++17…');
   limit10=setTimeout(()=>fail('编译或加载超时，请检查网络并重试。'),cold?150000:35000);
@@ -2516,7 +2523,7 @@ function run10(source,inputs,progress,finish){
 const norm10=x=>String(x).trim().replace(/\s+/g,' ');
 function judgeHTML10(k,mode='normal'){
  const q=question11(k,mode);
- return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
+ return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><small class="notice13">'+(mode==='normal'?'本地分析会对照代码和首个失败用例。排查建议请用测试验证。':'本轮独立作答，不显示代码提示。')+'</small><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
 }
 function bind10(k,inline=false,mode='normal'){
  const slot=mode==='normal'?k:mode==='exam'?examSlot12(k):mode+'-'+k;
@@ -2534,6 +2541,8 @@ function bind10(k,inline=false,mode='normal'){
  if(bank10.passed[slot]){message('上次提交全部通过 · '+q.cases.length+' / '+q.cases.length,'pass10');updateNext()}
  function ready(){button.textContent='运行并评测';area.readOnly=false;button.classList.remove('stop10')}
  function changed(){
+  $('why11').replaceChildren();
+  button.disabled=false;
   if(busy10){unload10();ready()}
   clearTimeout(delay10);
   bank10.drafts[slot]=area.value;delete bank10.passed[slot];
@@ -2553,6 +2562,8 @@ function bind10(k,inline=false,mode='normal'){
   if(auto.checked&&area.value.trim()){message('等待停笔…');delay10=setTimeout(submit,2000)}
  }
  function submit(){
+  if(button.disabled)return;
+  $('why11').replaceChildren();
   clearTimeout(delay10);
   if(busy10){unload10();ready();message('已停止，本次不计入结果。');return}
   if(mode==='exam'&&!allowed12(k)){message('本轮已经结束，草稿已保留。');return}
@@ -2566,7 +2577,7 @@ function bind10(k,inline=false,mode='normal'){
    ready();
    if(v.type==='error'){
     if(mode==='exam')examResult12(k,false);
-    else if(['compile','run'].includes(v.phase)||/运行超时/.test(v.message))attempt11(k,mode,false,v.message,-1,v.phase);
+    else if(['compile','run'].includes(v.phase)||/运行超时/.test(v.message))attempt11(k,mode,false,v.message,-1,v,attempted,q);
     message((v.phase==='compile'?'编译失败\n':v.phase==='run'?'运行错误\n':'')+v.message,'fail10');return
    }
    const lines=v.outputs.map(({text,exit,err},i)=>{
@@ -2579,7 +2590,7 @@ function bind10(k,inline=false,mode='normal'){
    message((pass?'全部通过':'还有 '+(q.cases.length-n)+' 组未通过')+' · '+n+' / '+q.cases.length,pass?'pass10':'fail10');
    bank10.drafts[slot]=attempted;bank10.passed[slot]=pass;save10();
    if(mode==='exam')examResult12(k,pass);
-   else attempt11(k,mode,pass,lines[first]?.data||'',first);
+   else attempt11(k,mode,pass,lines[first]?.data||'',first,v,attempted,q);
    if(first>=0)results.scrollTop=Math.max(0,results.children[first].offsetTop-results.offsetTop);
    if(pass){
     if(inline&&['tmpl','vec','file','bad'].includes(custom9)){
@@ -2714,9 +2725,9 @@ function replace11(code,body){return code.slice(0,code.indexOf(' {\n',code.index
 function solution11(k){return replace11(problems10[k].code,tips11[k][2])}
 function question11(k,mode){
  const q=problems10[k];
- if(mode==='normal')return q;
+ if(mode==='normal')return {...q,code:starter13(k)};
  // Remove the body even for faulty-code tickets.
- return {...q,cases:q.stage?[...q.cases].reverse():[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:q.code.slice(0,q.code.indexOf('using namespace std;')+20)+'\n\n// 独立写出接口与实现\n'}
+ return {...q,cases:q.stage?[...q.cases].reverse():[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:starter13(k,true)}
 }
 
 // Short prediction and fill-in activities never grant a full exercise pass.
@@ -2746,7 +2757,7 @@ function practice11(k){
   $('fillHost11').innerHTML='<textarea class="mini11" spellcheck="false" aria-label="填空练习"></textarea><div class="actions"><button class="primary" id="try11">编译填空</button><small>替换 __TODO__ 后运行</small></div><pre id="miniLog11" role="status"></pre>';
   const area=$('fillHost11').querySelector('textarea'),btn=$('try11'),log=$('miniLog11');
   const slot='fill-'+k;
-  area.value=bank10.drafts[slot]??solution11(k).replace(fill11[k],'__TODO__');
+  area.value=bank10.drafts[slot]??example13(k,true);
   area.oninput=()=>{bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
   log.textContent=bank10.passed[slot]?'填空通过':'请补充缺失的表达式或语句。';
   btn.onclick=()=>{
@@ -2757,10 +2768,14 @@ function practice11(k){
    run10(source+q.driver,q.cases.map(c=>c[0]),x=>log.textContent=x,v=>{
     btn.disabled=false;$('run10').disabled=false;$('code10').readOnly=false;
     if(source!==area.value){log.textContent='代码已修改，请重新编译';return}
-    if(v.type==='error'){log.textContent=v.message;return}
+    const explain=first=>{
+      const r=feedback13(k,source,v,q.cases,first);
+      return [r.title+(r.line?' · 第 '+r.line+' 行':''),r.snippet,r.evidence,r.why,r.fix].filter(Boolean).join('\n');
+    };
+    if(v.type==='error'){log.textContent=(['compile','run'].includes(v.phase)?explain(-1)+'\n':'')+v.message;return}
     const fail=v.outputs.findIndex((o,i)=>o.exit||norm10(o.text)!==norm10(q.cases[i][1]));
     if(fail<0){bank10.passed[slot]=true;save10();log.textContent='填空通过。收起这里，在下面独立写完整函数。'}
-    else log.textContent='测试 '+(fail+1)+' 失败\n输入 '+q.cases[fail][0]+'\n实际 '+v.outputs[fail].text+'\n期望 '+q.cases[fail][1]
+    else log.textContent=explain(fail)
    })
   }
  }
@@ -2778,7 +2793,7 @@ function parts11(k){
  return [...(g.p?[]:['tmpl','vec','file']),...keys11.slice(g.p*10,g.p*10+g.s+1)]
 }
 const file11=k=>({tmpl:'number.hpp',vec:'samples.hpp',file:'csv.hpp',d01:'check.hpp',d02:'sync.hpp',d03:'exit.hpp',d04:'stream.hpp',d05:'queue.hpp',d06:'slice.hpp',d07:'clock.hpp',d08:'missing.hpp',d09:'fault.hpp',d10:'release.hpp',e01:'sample.hpp',e02:'fifo.hpp',e03:'ring.hpp',e04:'crc.hpp',e05:'endian.hpp',e06:'debounce.hpp',e07:'transfer.hpp',e08:'can.hpp',e09:'dedup.hpp',e10:'audit.hpp'})[k]||k+'.cpp';
-const code11=k=>bank10.drafts[k]??problems10[k].code;
+const code11=k=>bank10.drafts[k]??starter13(k);
 const root11='driveLab-course-11';
 let school11={logs:{},proof:{},files:{},hints:{},gates:{},days:[],minutes:90,round:{},own:{},project:0};
 try{Object.assign(school11,JSON.parse(localStorage.getItem(root11)||'{}'))}catch{}
@@ -2885,7 +2900,7 @@ function fixture11(k){
 }
 function main11(k){
  let g=stage11(k);
- return [...parts11(k).map(i=>'#include "'+file11(i)+'"'),g.p?'':'#include "parse.cpp"','int main(){',g.p?'':String.raw`string row,camText,gpsText;bool second=false;
+ return [...parts11(k).map(i=>'#include "'+file11(i)+'"'),'using namespace std;',g.p?'':'#include "parse.cpp"','int main(){',g.p?'':String.raw`string row,camText,gpsText;bool second=false;
  while(getline(cin,row)){
    if(row=="---"){second=true;continue;}
    (second?gpsText:camText)+=row+"\n";
@@ -3233,6 +3248,1648 @@ assessment12('e08','变化率异常过滤','首个非负车速总是有效。后
 assessment12('e09','多设备最新值合并','输入交替为设备号和值。按设备首次出现的顺序输出每个设备最后一次的值，忽略不完整的末对。','vector<int> latest_by_device(const vector<int>& a)','6 3 1 1 4 3 2=2 4;0=;3 7 0 5=0;4 5 9 5 7=7;4 1 2 0 4=2 4','map<int,int> idx;vector<int> r;for(int i=1;i<int(a.size());i+=2){int k=a[i-1];if(!idx.count(k)){idx[k]=r.size();r.push_back(a[i]);}else r[idx[k]]=a[i];}return r;');
 assessment12('e10','端到端在途清单','正数表示发送 ID，负数表示收到该 ID 的确认。重复发送合并，只确认当前在途的消息，允许确认后重新发送同一 ID。输出最后仍在途的 ID，升序。','vector<int> transit(const vector<int>& events)','6 3 1 3 -3 -2 4=1 4;0=;3 1 -1 1=1;2 -2 2=2;4 2 2 -2 -2=;3 3 2 1=1 2 3','set<int> s;for(int x:events)if(x>0)s.insert(x);else s.erase(-x);return {s.begin(),s.end()};');
 
+// Full C++17 examples. The optional second field identifies the fill-in expression.
+const references13 = {
+  tmpl: [`#include <type_traits>
+template <typename T>
+[[nodiscard]] bool parse_number(const std::string& text, T& out) {
+    static_assert(std::is_unsigned_v<T> && !std::is_same_v<T, bool>);
+    if (text.empty()) {
+        return false;
+    }
+
+    constexpr T kMaxValue = std::numeric_limits<T>::max();
+    T value = 0;
+    for (const char ch : text) {
+        if (ch < '0' || ch > '9') {
+            return false;
+        }
+        const auto digit = static_cast<unsigned>(ch - '0');
+        // 不能先乘再判断。无符号回绕会丢失越界信息。
+        if (value > (kMaxValue - digit) / 10u) {
+            return false;
+        }
+        value = static_cast<T>(value * 10u + digit);
+    }
+
+    // 所有校验通过后再提交，失败路径保留调用者的原值。
+    out = value;
+    return true;
+}`, "value > (kMaxValue - digit) / 10u"],
+  vec: [`#include <utility>
+struct Sample {
+    std::string id;
+    int ms = 0;
+};
+
+std::vector<Sample> collect(std::istream& input, int count) {
+    std::vector<Sample> samples;
+    for (int i = 0; i < count; ++i) {
+        Sample sample;
+        if (!(input >> sample.id >> sample.ms)) {
+            break;
+        }
+        samples.push_back(std::move(sample));
+    }
+    return samples;
+}`, "samples.push_back(std::move(sample))"],
+  file: [`std::vector<int> read_log(std::istream& input) {
+    std::string line;
+    std::vector<int> timestamps;
+    std::getline(input, line);  // 跳过表头
+    while (std::getline(input, line)) {
+        const auto comma = line.find(',');
+        if (comma == std::string::npos) {
+            continue;
+        }
+        std::istringstream row(line.substr(comma + 1));
+        int timestamp = 0;
+        if (row >> timestamp) {
+            timestamps.push_back(timestamp);
+        }
+    }
+    return timestamps;
+}`, "line.substr(comma + 1)"],
+  d01: [`#include <cctype>
+int bad_line(std::istream& input) {
+    std::string line;
+    std::set<std::string> seen_ids;
+    int previous_ms = -1, line_number = 0;
+    while (std::getline(input, line)) {
+        ++line_number;
+        auto comma = line.find(',');
+        std::string id = line.substr(0, comma);
+        if (comma == 0 || comma == std::string::npos || comma + 1 == line.size() ||
+            !seen_ids.insert(id).second) {
+            return line_number;
+        }
+        for (char c : id) {
+            if (!std::isalnum(static_cast<unsigned char>(c))) {
+                return line_number;
+            }
+        }
+        int timestamp = 0;
+        for (char c : line.substr(comma + 1)) {
+            if (c < '0' || c > '9') {
+                return line_number;
+            }
+            timestamp = timestamp * 10 + (c - '0');
+            if (timestamp > 1000000) {
+                return line_number;
+            }
+        }
+        if (timestamp < previous_ms) {
+            return line_number;
+        }
+        previous_ms = timestamp;
+    }
+    return 0;
+}`, "!seen_ids.insert(id).second"],
+  d02: [`#include <iterator>
+int nearest(const std::vector<int>& gps, int camera_ms, int tolerance_ms) {
+    const auto next_frame = std::lower_bound(gps.begin(), gps.end(), camera_ms);
+    int best = -1;
+    if (next_frame != gps.end() && *next_frame - camera_ms <= tolerance_ms) {
+        best = *next_frame;
+    }
+    if (next_frame != gps.begin()) {
+        const int earlier = *std::prev(next_frame);
+        if (camera_ms - earlier <= tolerance_ms &&
+            (best < 0 || camera_ms - earlier <= best - camera_ms)) {
+            best = earlier;
+        }
+    }
+    return best;
+}`, "std::lower_bound(gps.begin(), gps.end(), camera_ms)"],
+  d03: [`int first_failure(int build_status, int run_status, int compare_status) {
+    if (build_status) {
+        return 1;
+    }
+    if (run_status) {
+        return 2;
+    }
+    return compare_status ? 3 : 0;
+}`, "compare_status ? 3 : 0"],
+  d04: [`std::vector<std::string> feed(std::string& tail, const std::string& block) {
+    std::vector<std::string> messages;
+    for (char ch : block) {
+        if (ch == '|') {
+            if (!tail.empty()) {
+                messages.push_back(tail);
+            }
+            tail.clear();
+        } else {
+            tail += ch;
+        }
+    }
+    return messages;
+}`, "tail.clear()"],
+  d05: [`std::vector<int> keep(const std::vector<int>& frames, int capacity) {
+    std::deque<int> recent;
+    for (int frame : frames) {
+        recent.push_back(frame);
+        if (recent.size() > static_cast<std::size_t>(capacity)) {
+            recent.pop_front();
+        }
+    }
+    return {recent.begin(), recent.end()};
+}`, "recent.pop_front()"],
+  d06: [`std::vector<int> slice(const std::vector<int>& timestamps, int start, int stop) {
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(timestamps.size()); ++i) {
+        if (start <= timestamps[i] && timestamps[i] < stop) {
+            indices.push_back(i);
+        }
+    }
+    std::stable_sort(indices.begin(), indices.end(),
+                     [&](int i, int j) { return timestamps[i] < timestamps[j]; });
+    return indices;
+}`, "start <= timestamps[i] && timestamps[i] < stop"],
+  d07: [`long long target(long long start, long long stamp, int numerator, int denominator,
+                 int paused_ms) {
+    if (stamp < start || numerator <= 0 || denominator <= 0) {
+        return -1;
+    }
+    return (stamp - start) * denominator / numerator + paused_ms;
+}`, "(stamp - start) * denominator / numerator + paused_ms"],
+  d08: [`#include <unordered_set>
+std::vector<int> missing(const std::vector<int>& recorded,
+                         const std::vector<int>& received) {
+    const std::unordered_set<int> seen(received.begin(), received.end());
+    std::vector<int> missing_ids;
+    for (const int id : recorded) {
+        if (seen.count(id) == 0) {
+            missing_ids.push_back(id);
+        }
+    }
+    return missing_ids;
+}`, "seen.count(id) == 0"],
+  d09: [`int first_fault(const std::vector<int>& offsets, int limit) {
+    for (int i = 0; i < static_cast<int>(offsets.size()); ++i) {
+        if (offsets[i] < 0 || offsets[i] > limit) {
+            return i;
+        }
+    }
+    return -1;
+}`, "offsets[i] < 0 || offsets[i] > limit"],
+  d10: [`bool release_ok(int total, int accepted, int missing, int dropped, int peak, int capacity,
+                int errors) {
+    return std::min({total, accepted, missing, dropped, peak, capacity}) >= 0 &&
+           accepted + missing + dropped == total && peak <= capacity && !errors;
+}`, "accepted + missing + dropped == total"],
+  e01: [`std::vector<int> sample(const std::vector<int>& raw, int interval_ms) {
+    std::vector<int> samples;
+    for (int i = 0; i < static_cast<int>(raw.size()); ++i) {
+        samples.insert(samples.end(), {i, i * interval_ms, raw[i]});
+    }
+    return samples;
+}`, "i * interval_ms"],
+  e02: [`std::vector<int> enqueue(const std::vector<int>& ids, int capacity) {
+    const int accepted = std::min(capacity, static_cast<int>(ids.size()));
+    std::vector<int> queue(ids.begin(), ids.begin() + accepted);
+    queue.push_back(static_cast<int>(ids.size()) - accepted);
+    return queue;
+}`, "std::min(capacity, static_cast<int>(ids.size()))"],
+  e03: [`std::vector<int> push_bytes(int capacity, int position, int used, int requested) {
+    const int written = std::min(capacity - used, requested);
+    const auto next = (static_cast<long long>(position) + written) % capacity;
+    return {written, static_cast<int>(next)};
+}`, "std::min(capacity - used, requested)"],
+  e04: [`unsigned checksum(const std::vector<int>& bytes) {
+    constexpr unsigned kPolynomial = 0xA001u;
+    unsigned crc = 0xFFFFu;
+    for (const int byte : bytes) {
+        crc ^= static_cast<unsigned>(byte);
+        for (int bit = 0; bit < 8; ++bit) {
+            const bool low_bit_set = (crc & 1u) != 0;
+            crc = (crc >> 1) ^ (low_bit_set ? kPolynomial : 0u);
+        }
+    }
+    return crc;
+}`, "(crc >> 1) ^ (low_bit_set ? kPolynomial : 0u)"],
+  e05: [`unsigned decode_ms(unsigned byte0, unsigned byte1, unsigned byte2, unsigned byte3) {
+    return byte0 | (byte1 << 8) | (byte2 << 16) | (byte3 << 24);
+}`, "byte0 | (byte1 << 8) | (byte2 << 16) | (byte3 << 24)"],
+  e06: [`std::vector<int> debounce(const std::vector<int>& times, int window_ms) {
+    std::vector<int> accepted;
+    for (int timestamp : times) {
+        if (accepted.empty() || timestamp - accepted.back() >= window_ms) {
+            accepted.push_back(timestamp);
+        }
+    }
+    return accepted;
+}`, "accepted.empty() || timestamp - accepted.back() >= window_ms"],
+  e07: [`std::vector<int> update(int expected, int actual, int cached, int fresh) {
+    const bool complete = expected > 0 && expected == actual;
+    return {complete, complete ? fresh : cached};
+}`, "expected > 0 && expected == actual"],
+  e08: [`int decode_speed(int id, int length, int low, int high) {
+    return id == 0x123 && length >= 2 ? high * 256 + low : -1;
+}`, "id == 0x123 && length >= 2"],
+  e09: [`std::vector<int> unique_rows(const std::vector<std::string>& rows) {
+    std::set<std::string> seen;
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(rows.size()); ++i) {
+        if (seen.insert(rows[i]).second) {
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}`, "seen.insert(rows[i]).second"],
+  e10: [`std::vector<int> audit(const std::vector<int>& sequence) {
+    std::set<int> unique_ids(sequence.begin(), sequence.end());
+    const int unique_count = static_cast<int>(unique_ids.size());
+    return {unique_count, static_cast<int>(sequence.size()) - unique_count,
+            unique_count ? *unique_ids.rbegin() + 1 - unique_count : 0};
+}`, "unique_count ? *unique_ids.rbegin() + 1 - unique_count : 0"],
+  digit: [`bool digit(char c) {
+    return c >= '0' && c <= '9';
+}`, "c >= '0' && c <= '9'"],
+  number: [`int number(const std::string& text) {
+    int value = 0;
+    for (const char ch : text) {
+        value = value * 10 + (ch - '0');
+    }
+    return value;
+}`, "value * 10 + (ch - '0')"],
+  strict: [`int strict(const std::string& text) {
+    if (text.empty()) {
+        return -1;
+    }
+    int value = 0;
+    for (const char ch : text) {
+        if (ch < '0' || ch > '9') {
+            return -1;
+        }
+        value = value * 10 + (ch - '0');
+    }
+    return value;
+}`, "ch < '0' || ch > '9'"],
+  commit: [`bool commit(const std::string& text, int& out) {
+    if (text.empty()) {
+        return false;
+    }
+    int value = 0;
+    for (const char ch : text) {
+        if (ch < '0' || ch > '9') {
+            return false;
+        }
+        value = value * 10 + (ch - '0');
+    }
+    out = value;
+    return true;
+}`, "out = value"],
+  bound: [`#include <cstdint>
+[[nodiscard]] bool fits(unsigned value, unsigned digit) {
+    constexpr unsigned kMaxValue = std::numeric_limits<std::uint16_t>::max();
+    // 等于上限仍然合法。先检查再乘加，避免中间结果回绕。
+    return value <= (kMaxValue - digit) / 10u;
+}`, "(kMaxValue - digit) / 10u"],
+  generic: [`#include <type_traits>
+template <typename T>
+[[nodiscard]] bool fits(T value, unsigned digit) {
+    static_assert(std::is_unsigned_v<T> && !std::is_same_v<T, bool>);
+    constexpr T kMaxValue = std::numeric_limits<T>::max();
+    return value <= (kMaxValue - digit) / 10u;
+}`, "std::numeric_limits<T>::max()"],
+  bug0: [`std::vector<int> keep(const std::vector<int>& frames, int capacity) {
+    std::deque<int> recent;
+    for (int frame : frames) {
+        recent.push_back(frame);
+        if (recent.size() > static_cast<std::size_t>(capacity)) {
+            recent.pop_front();
+        }
+    }
+    return {recent.begin(), recent.end()};
+}`],
+  bug1: [`int decide(bool stop, int pending) {
+    if (pending > 0) {
+        return 1;
+    }
+    return stop ? 2 : 0;
+}`],
+  bug2: [`#include <iterator>
+int nearest(const std::vector<int>& gps, int camera_ms, int tolerance_ms) {
+    const auto next_frame = std::lower_bound(gps.begin(), gps.end(), camera_ms);
+    int best = -1;
+    if (next_frame != gps.end() && *next_frame - camera_ms <= tolerance_ms) {
+        best = *next_frame;
+    }
+    if (next_frame != gps.begin()) {
+        const int earlier = *std::prev(next_frame);
+        if (camera_ms - earlier <= tolerance_ms &&
+            (best < 0 || camera_ms - earlier <= best - camera_ms)) {
+            best = earlier;
+        }
+    }
+    return best;
+}`],
+  bug3: [`std::vector<std::string> feed(std::string& tail, const std::string& block) {
+    std::vector<std::string> messages;
+    for (char ch : block) {
+        if (ch == '|') {
+            if (!tail.empty()) {
+                messages.push_back(tail);
+            }
+            tail.clear();
+        } else {
+            tail += ch;
+        }
+    }
+    return messages;
+}`],
+  bug4: [`std::vector<int> push_bytes(int capacity, int position, int used, int requested) {
+    const int written = std::min(capacity - used, requested);
+    const auto next = (static_cast<long long>(position) + written) % capacity;
+    return {written, static_cast<int>(next)};
+}`],
+  bug5: [`int decode_speed(int id, int length, int first, int second) {
+    if (length < 2) {
+        return -1;
+    }
+    if (id == 0x123) {
+        return second * 256 + first;
+    }
+    if (id == 0x124) {
+        return first * 256 + second;
+    }
+    return -1;
+}`],
+  bug6: [`std::vector<int> unique_rows(const std::vector<std::string>& rows) {
+    std::set<std::string> seen;
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(rows.size()); ++i) {
+        if (seen.insert(rows[i]).second) {
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}`],
+  based01: [`int width(const std::string& line) {
+    auto comma = line.find(',');
+    if (comma == std::string::npos || comma == 0 || comma + 1 == line.size() ||
+        comma != line.rfind(',')) {
+        return -1;
+    }
+    return static_cast<int>(comma);
+}`, "static_cast<int>(comma)"],
+  stepd01: [`int repeated(const std::vector<int>& ids) {
+    std::set<int> seen;
+    for (int i = 0; i < static_cast<int>(ids.size()); ++i) {
+        if (!seen.insert(ids[i]).second) {
+            return i;
+        }
+    }
+    return -1;
+}`, "!seen.insert(ids[i]).second"],
+  moved01: [`std::vector<int> rejects(const std::vector<int>& ms) {
+    std::vector<int> rejected;
+    int previous_ms = -1;
+    for (int i = 0; i < static_cast<int>(ms.size()); i++) {
+        if (ms[i] < 0 || ms[i] < previous_ms) {
+            rejected.push_back(i + 1);
+        } else {
+            previous_ms = ms[i];
+        }
+    }
+    return rejected;
+}`],
+  fixd01: [`int field(const std::string& text) {
+    if (text.empty() || text.size() > 6) {
+        return -1;
+    }
+    int value = 0;
+    for (char c : text) {
+        if (c < '0' || c > '9') {
+            return -1;
+        }
+        value = value * 10 + c - '0';
+    }
+    return value;
+}`],
+  based02: [`int right_index(const std::vector<int>& timestamps, int target) {
+    return std::lower_bound(timestamps.begin(), timestamps.end(), target) -
+           timestamps.begin();
+}`, "std::lower_bound(timestamps.begin(), timestamps.end(), target) -\n           timestamps.begin()"],
+  stepd02: [`int choose(int left, int right, int target) {
+    return target - left <= right - target ? left : right;
+}`, "target - left <= right - target ? left : right"],
+  moved02: [`int causal(const std::vector<int>& gps, int timestamp, int max_age) {
+    auto after = std::upper_bound(gps.begin(), gps.end(), timestamp);
+    if (after == gps.begin()) {
+        return -1;
+    }
+    --after;
+    return timestamp - *after <= max_age ? static_cast<int>(after - gps.begin()) : -1;
+}`],
+  fixd02: [`#include <cstdlib>
+int aligned(int stamp, int offset, int target, int limit) {
+    return std::abs(stamp + offset - target) <= limit;
+}`],
+  based03: [`int status_code(const std::vector<int>& codes) {
+    for (int status : codes) {
+        if (status) {
+            return status;
+        }
+    }
+    return 0;
+}`, "0"],
+  stepd03: [`int failures(int build, int test, int pack) {
+    return (build ? 1 : 0) | (test ? 2 : 0) | (pack ? 4 : 0);
+}`, "(build ? 1 : 0) | (test ? 2 : 0) | (pack ? 4 : 0)"],
+  moved03: [`std::vector<int> retry(const std::vector<int>& codes, int retries) {
+    int attempts = 0;
+    for (int status : codes) {
+        ++attempts;
+        if (status != 75 || attempts > retries) {
+            break;
+        }
+    }
+    return {attempts, attempts ? codes[attempts - 1] : -1};
+}`],
+  fixd03: [`int tested(int planned, int ran, int failed) {
+    return ran > 0 && ran == planned && failed == 0;
+}`],
+  based04: [`#include <utility>
+std::vector<int> handoff(int value) {
+    auto source = std::make_unique<int>(value);
+    auto destination = std::move(source);
+    return {source == nullptr, *destination};
+}`, "{source == nullptr, *destination}"],
+  stepd04: [`int residual(const std::string& text) {
+    auto separator = text.rfind('|');
+    return separator == std::string::npos ? static_cast<int>(text.size())
+                                          : static_cast<int>(text.size() - 1 - separator);
+}`, "separator == std::string::npos ? static_cast<int>(text.size())\n                                          : static_cast<int>(text.size() - 1 - separator)"],
+  moved04: [`std::vector<int> demux(const std::vector<int>& events) {
+    std::map<int, int> pending;
+    std::vector<int> output;
+    for (int event : events) {
+        if (event == 0) {
+            pending.clear();
+        } else if (event > 0) {
+            ++pending[event];
+        } else if (pending[-event]) {
+            output.push_back(-event);
+            output.push_back(pending[-event]);
+            pending[-event] = 0;
+        }
+    }
+    return output;
+}`],
+  fixd04: [`int closes(const std::vector<int>& ids) {
+    std::set<int> seen;
+    for (int x : ids) {
+        if (x >= 0) {
+            seen.insert(x);
+        }
+    }
+    return seen.size();
+}`],
+  based05: [`int ready(int stop, int size) {
+    return stop || size > 0;
+}`, "stop || size > 0"],
+  stepd05: [`std::vector<int> fifo(const std::vector<int>& ops, int cap) {
+    int queued = 0, consumed = 0, rejected = 0;
+    for (int operation : ops) {
+        if (operation) {
+            if (queued == cap) {
+                ++rejected;
+            } else {
+                ++queued;
+            }
+        } else if (queued) {
+            --queued;
+            ++consumed;
+        }
+    }
+    return {consumed, rejected, queued};
+}`, "{consumed, rejected, queued}"],
+  moved05: [`std::vector<int> shutdown_queue(const std::vector<int>& events, int capacity) {
+    std::deque<int> queue;
+    std::vector<int> consumed;
+    int rejected = 0;
+    bool closed = false;
+    for (int event : events) {
+        if (event == -1) {
+            closed = true;
+        } else if (!event) {
+            if (!queue.empty()) {
+                consumed.push_back(queue.front());
+                queue.pop_front();
+            }
+        } else if (closed || static_cast<int>(queue.size()) >= capacity) {
+            ++rejected;
+        } else {
+            queue.push_back(event);
+        }
+    }
+    if (closed) {
+        consumed.insert(consumed.end(), queue.begin(), queue.end());
+    }
+    consumed.push_back(rejected);
+    return consumed;
+}`],
+  fixd05: [`int action(int stop, int left) {
+    if (left > 0) {
+        return 1;
+    }
+    return stop ? 2 : 0;
+}`],
+  based06: [`int skip_count(const std::vector<int>& times, int start) {
+    return std::lower_bound(times.begin(), times.end(), start) - times.begin();
+}`, "std::lower_bound(times.begin(), times.end(), start) - times.begin()"],
+  stepd06: [`std::vector<int> index_by_time(const std::vector<int>& times) {
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(times.size()); i++) {
+        indices.push_back(i);
+    }
+    std::stable_sort(indices.begin(), indices.end(),
+                     [&](int i, int j) { return times[i] < times[j]; });
+    return indices;
+}`, "times[i] < times[j]"],
+  moved06: [`std::vector<int> by_topic(const std::vector<int>& rows, int topic, int start, int stop) {
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(rows.size()); ++i) {
+        if (rows[i] % 10 == topic && rows[i] / 10 >= start && rows[i] / 10 < stop) {
+            indices.push_back(i);
+        }
+    }
+    std::stable_sort(indices.begin(), indices.end(),
+                     [&](int x, int y) { return rows[x] < rows[y]; });
+    return indices;
+}`],
+  fixd06: [`int messages(const std::vector<int>& timestamps, int start, int stop) {
+    return std::count_if(timestamps.begin(), timestamps.end(),
+                         [&](int t) { return t >= start && t <= stop; });
+}`],
+  based07: [`int playable(int stamp, int start, int num, int den) {
+    return stamp >= start && num > 0 && den > 0;
+}`, "stamp >= start && num > 0 && den > 0"],
+  stepd07: [`int remaining(int delta, int speed, int elapsed) {
+    if (speed <= 0) {
+        return -1;
+    }
+    return std::max(
+        0, static_cast<int>((static_cast<long long>(delta) + speed - 1) / speed) - elapsed);
+}`, "std::max(\n        0, static_cast<int>((static_cast<long long>(delta) + speed - 1) / speed) - elapsed)"],
+  moved07: [`std::vector<int> dispatch(const std::vector<int>& events) {
+    int epoch = 0;
+    bool paused = false;
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(events.size()); ++i) {
+        int event = events[i];
+        if (event == -1) {
+            ++epoch;
+        } else if (event == -2) {
+            paused = true;
+        } else if (event == -3) {
+            paused = false;
+        } else if (!paused && event == epoch) {
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}`],
+  fixd07: [`long long delay_ms(int delta, int factor) {
+    return static_cast<long long>(delta) * factor;
+}`],
+  based08: [`int compatible(int offered, int requested) {
+    return offered >= requested;
+}`, "offered >= requested"],
+  stepd08: [`std::vector<int> duplicates(const std::vector<int>& seq) {
+    std::set<int> seen;
+    std::vector<int> duplicates;
+    for (int id : seq) {
+        if (!seen.insert(id).second) {
+            duplicates.push_back(id);
+        }
+    }
+    return duplicates;
+}`, "!seen.insert(id).second"],
+  moved08: [`std::vector<int> gaps(const std::vector<int>& rows, int topic, int count) {
+    std::set<int> seen(rows.begin(), rows.end());
+    std::vector<int> missing;
+    for (int i = 0; i < count; i++) {
+        if (!seen.count(topic * 100 + i)) {
+            missing.push_back(i);
+        }
+    }
+    return missing;
+}`],
+  fixd08: [`std::vector<int> last_n(const std::vector<int>& ids, int depth) {
+    int retained = std::min(depth, static_cast<int>(ids.size()));
+    return {ids.end() - retained, ids.end()};
+}`],
+  based09: [`int valid_count(const std::vector<int>& values) {
+    return std::count_if(values.begin(), values.end(), [](int x) { return x >= 0; });
+}`, "return std::count_if(values.begin(), values.end(), [](int x) { return x >= 0; });"],
+  stepd09: [`int percentile(const std::vector<int>& data) {
+    std::vector<int> valid;
+    for (int value : data) {
+        if (value >= 0) {
+            valid.push_back(value);
+        }
+    }
+    if (valid.empty()) {
+        return -1;
+    }
+    std::sort(valid.begin(), valid.end());
+    return valid[(95 * valid.size() - 1) / 100];
+}`, "valid[(95 * valid.size() - 1) / 100]"],
+  moved09: [`int burst(const std::vector<int>& delays, int limit, int threshold) {
+    int consecutive = 0;
+    for (int i = 0; i < static_cast<int>(delays.size()); ++i) {
+        consecutive = (delays[i] < 0 || delays[i] > limit) ? consecutive + 1 : 0;
+        if (consecutive == threshold) {
+            return i - threshold + 1;
+        }
+    }
+    return -1;
+}`],
+  fixd09: [`int average(const std::vector<int>& values) {
+    long long sum = 0;
+    int count = 0;
+    for (int value : values) {
+        if (value >= 0) {
+            sum += value;
+            count++;
+        }
+    }
+    return count ? static_cast<int>(sum / count) : -1;
+}`],
+  based10: [`int same(int source, int artifact, int report) {
+    return source == artifact && artifact == report;
+}`, "source == artifact && artifact == report"],
+  stepd10: [`int budget(int total, int lost, int permille) {
+    return total > 0 && lost <= total && 1000LL * lost <= 1LL * total * permille;
+}`, "total > 0 && lost <= total && 1000LL * lost <= 1LL * total * permille"],
+  moved10: [`#include <iterator>
+int rollback(const std::vector<int>& log, int current) {
+    std::set<int> available;
+    for (int version : log) {
+        if (version > 0) {
+            available.insert(version);
+        } else {
+            available.erase(-version);
+        }
+    }
+    auto it = available.lower_bound(current);
+    return it == available.begin() ? -1 : *std::prev(it);
+}`],
+  fixd10: [`int publish(int total, int unique_count, int lost, int duplicate) {
+    return total > 0 && total == unique_count + lost && !duplicate;
+}`],
+  basee01: [`int voltage(int raw) {
+    return raw * 3300 / 4095;
+}`, "raw * 3300 / 4095"],
+  stepe01: [`int elapsed(int previous, int now) {
+    return (now - previous + 65536) % 65536;
+}`, "(now - previous + 65536) % 65536"],
+  movee01: [`std::vector<int> timeline(const std::vector<int>& raw) {
+    std::vector<int> timestamps;
+    int elapsed = 0;
+    for (int i = 0; i < static_cast<int>(raw.size()); i++) {
+        if (i) {
+            elapsed += (raw[i] - raw[i - 1] + 256) % 256;
+        }
+        timestamps.push_back(elapsed);
+    }
+    return timestamps;
+}`],
+  fixe01: [`int percent(int value) {
+    return (value * 100 + 127) / 255;
+}`],
+  basee02: [`#include <cstdlib>
+int jitter(int actual, int planned) {
+    return std::abs(actual - planned);
+}`, "std::abs(actual - planned)"],
+  stepe02: [`int misses(const std::vector<int>& times, int period) {
+    return std::count_if(times.begin(), times.end(), [&](int t) { return t > period; });
+}`, "return std::count_if(times.begin(), times.end(), [&](int t) { return t > period; });"],
+  movee02: [`std::vector<int> priority_fifo(const std::vector<int>& input, int capacity) {
+    std::vector<int> queue;
+    for (int event : input) {
+        if (static_cast<int>(queue.size()) == capacity) {
+            auto it = std::find_if(queue.begin(), queue.end(), [](int n) { return n > 0; });
+            if (event > 0 || it == queue.end()) {
+                continue;
+            }
+            queue.erase(it);
+        }
+        queue.push_back(event);
+    }
+    queue.push_back(input.size() - queue.size());
+    return queue;
+}`],
+  fixe02: [`int balanced(int rx, int tx, int queued, int busy, int lost) {
+    return rx == tx + queued + busy + lost;
+}`],
+  basee03: [`int contiguous(int cap, int pos, int n) {
+    return std::min(cap - pos, n);
+}`, "std::min(cap - pos, n)"],
+  stepe03: [`std::vector<int> segments(int cap, int pos, int used, int requested) {
+    int written = std::min(requested, cap - used);
+    int first = std::min(written, cap - pos);
+    return {first, written - first};
+}`, "{first, written - first}"],
+  movee03: [`std::vector<int> assign_dma(const std::vector<int>& events) {
+    bool busy[2] = {};
+    std::vector<int> assigned;
+    for (int event : events) {
+        if (event <= 0) {
+            busy[-event] = false;
+        } else {
+            int i = !busy[0] ? 0 : !busy[1] ? 1 : -1;
+            assigned.push_back(i);
+            if (i >= 0) {
+                busy[i] = true;
+            }
+        }
+    }
+    return assigned;
+}`],
+  fixe03: [`int used_bytes(int cap, int read, int write, int full) {
+    return full ? cap : (write - read + cap) % cap;
+}`],
+  basee04: [`int sync_pos(const std::vector<int>& bytes) {
+    for (int i = 1; i < static_cast<int>(bytes.size()); ++i) {
+        if (bytes[i - 1] == 0xAA && bytes[i] == 0x55) {
+            return i - 1;
+        }
+    }
+    return -1;
+}`, "bytes[i - 1] == 0xAA && bytes[i] == 0x55"],
+  stepe04: [`std::vector<int> payload(const std::vector<int>& bytes) {
+    if (bytes.empty() || static_cast<int>(bytes.size()) <= bytes[0]) {
+        return {};
+    }
+    return {bytes.begin() + 1, bytes.begin() + 1 + bytes[0]};
+}`, "{bytes.begin() + 1, bytes.begin() + 1 + bytes[0]}"],
+  movee04: [`std::vector<int> recover(const std::vector<int>& bytes) {
+    std::vector<int> payloads;
+    for (int i = 0; i + 2 < static_cast<int>(bytes.size());) {
+        if (bytes[i] == 0xAA && (bytes[i + 1] ^ 255) == bytes[i + 2]) {
+            payloads.push_back(bytes[i + 1]);
+            i += 3;
+        } else {
+            ++i;
+        }
+    }
+    return payloads;
+}`],
+  fixe04: [`std::vector<int> pack_crc(int crc) {
+    return {crc & 255, crc >> 8};
+}`],
+  basee05: [`int signed_byte(int byte) {
+    return byte >= 128 ? byte - 256 : byte;
+}`, "byte >= 128 ? byte - 256 : byte"],
+  stepe05: [`int temperature(int lo, int hi) {
+    int raw = lo + (hi << 8);
+    return raw >= 32768 ? raw - 65536 : raw;
+}`, "raw >= 32768 ? raw - 65536 : raw"],
+  movee05: [`std::vector<int> decode_batch(const std::vector<int>& bytes, int big) {
+    std::vector<int> values;
+    for (int i = 1; i < static_cast<int>(bytes.size()); i += 2) {
+        int first = bytes[i - 1], second = bytes[i];
+        values.push_back(big ? first * 256 + second : second * 256 + first);
+    }
+    return values;
+}`],
+  fixe05: [`int in_bounds(int size, int off, int len) {
+    return off <= size && len <= size - off;
+}`],
+  basee06: [`int read_state(int count, int nonblock) {
+    if (count > 0) {
+        return 1;
+    }
+    constexpr int kWouldBlock = -11;
+    return nonblock ? kWouldBlock : 0;
+}`, "nonblock ? kWouldBlock : 0"],
+  stepe06: [`int poll_mask(int count, int gone, int error) {
+    return (count ? 1 : 0) | (gone ? 16 : 0) | (error ? 8 : 0);
+}`, "(count ? 1 : 0) | (gone ? 16 : 0) | (error ? 8 : 0)"],
+  movee06: [`std::vector<int> unplug(const std::vector<int>& events) {
+    std::deque<int> queue;
+    bool live = true;
+    std::vector<int> results;
+    for (int event : events) {
+        if (event == -1) {
+            live = false;
+        } else if (event == 0) {
+            if (queue.empty()) {
+                results.push_back(live ? -11 : -19);
+            } else {
+                results.push_back(queue.front());
+                queue.pop_front();
+            }
+        } else if (live) {
+            queue.push_back(event);
+        }
+    }
+    return results;
+}`],
+  fixe06: [`int wakeups(const std::vector<int>& ops) {
+    int pending = 0, wake_count = 0;
+    for (int operation : ops) {
+        if (operation) {
+            if (pending++ == 0) {
+                ++wake_count;
+            }
+        } else if (pending) {
+            --pending;
+        }
+    }
+    return wake_count;
+}`],
+  basee07: [`int transfer_status(int got) {
+    if (got < 0) {
+        return got;
+    }
+    constexpr int kExpectedMessages = 2;
+    constexpr int kIoError = -5;
+    return got == kExpectedMessages ? 0 : kIoError;
+}`, "got == kExpectedMessages ? 0 : kIoError"],
+  stepe07: [`int read_spi(const std::vector<int>& rx, int skip) {
+    if (skip < 0 || static_cast<std::size_t>(skip) > rx.size() ||
+        rx.size() - static_cast<std::size_t>(skip) < 2) {
+        return -1;
+    }
+    return rx[skip] * 256 + rx[skip + 1];
+}`, "rx[skip] * 256 + rx[skip + 1]"],
+  movee07: [`std::vector<int> cached_reads(const std::vector<int>& events) {
+    std::optional<int> cached;
+    int failures = 0;
+    std::vector<int> readings;
+    for (int i = 1; i < static_cast<int>(events.size()); i += 2) {
+        if (events[i - 1] == 2) {
+            cached = events[i];
+            failures = 0;
+        } else if (++failures >= 2) {
+            cached.reset();
+        }
+        readings.push_back(cached.value_or(-1));
+    }
+    return readings;
+}`],
+  fixe07: [`int probe_ok(int ok, int id, int wanted) {
+    return ok && id == wanted;
+}`],
+  basee08: [`int accepted(int id, int len, int flags) {
+    return id == 0x123 && len >= 2 && len <= 8 && !flags;
+}`, "id == 0x123 && len >= 2 && len <= 8 && !flags"],
+  stepe08: [`int fresh(int stamp, int now, int ttl, int value) {
+    return stamp <= now && now - stamp <= ttl ? value : -1;
+}`, "stamp <= now && now - stamp <= ttl ? value : -1"],
+  movee08: [`int latest(const std::vector<int>& pairs, int now, int ttl) {
+    int latest_time = -1, value = -1;
+    for (int i = 1; i < static_cast<int>(pairs.size()); i += 2) {
+        int timestamp = pairs[i - 1];
+        if (timestamp <= now && timestamp >= latest_time && pairs[i] >= 0) {
+            latest_time = timestamp;
+            value = pairs[i];
+        }
+    }
+    return latest_time >= 0 && now - latest_time <= ttl ? value : -1;
+}`],
+  fixe08: [`int mmps(int raw) {
+    return raw * 25 / 9;
+}`],
+  basee09: [`int backoff(int n) {
+    return 100 << std::min(n, 5);
+}`, "100 << std::min(n, 5)"],
+  stepe09: [`std::vector<int> pending(const std::vector<int>& ids, int ack) {
+    return {std::upper_bound(ids.begin(), ids.end(), ack), ids.end()};
+}`, "{std::upper_bound(ids.begin(), ids.end(), ack), ids.end()}"],
+  movee09: [`std::vector<int> windowed(const std::vector<int>& ids, int cap) {
+    std::deque<int> window;
+    std::vector<int> accepted;
+    for (int id : ids) {
+        if (std::find(window.begin(), window.end(), id) == window.end()) {
+            accepted.push_back(id);
+            window.push_back(id);
+            if (static_cast<int>(window.size()) > cap) {
+                window.pop_front();
+            }
+        }
+    }
+    return accepted;
+}`],
+  fixe09: [`int session_count(const std::vector<int>& ids) {
+    std::set<int> seen;
+    int total = 0;
+    for (int id : ids) {
+        if (id == -1) {
+            seen.clear();
+        } else {
+            total += seen.insert(id).second;
+        }
+    }
+    return total;
+}`],
+  basee10: [`int next_seq(int seq) {
+    return (seq + 1) % 65536;
+}`, "(seq + 1) % 65536"],
+  stepe10: [`int gap(int last, int now) {
+    return (now - last + 256) % 256 - 1;
+}`, "(now - last + 256) % 256 - 1"],
+  movee10: [`std::vector<int> inspect(const std::vector<int>& seq) {
+    int last = -1, lost = 0, duplicates = 0, stale = 0;
+    for (int sequence : seq) {
+        if (sequence < 0 || last < 0) {
+            last = sequence;
+            continue;
+        }
+        int delta = (sequence - last + 256) % 256;
+        if (!delta) {
+            ++duplicates;
+        } else if (delta >= 128) {
+            ++stale;
+        } else {
+            lost += delta - 1;
+            last = sequence;
+        }
+    }
+    return {lost, duplicates, stale};
+}`],
+  fixe10: [`int mismatch(const std::vector<int>& counts) {
+    for (int i = 0; i < static_cast<int>(counts.size()); i += 2) {
+        if (counts[i] != counts[i + 1]) {
+            return i / 2;
+        }
+    }
+    return -1;
+}`],
+  examd01: [`std::vector<int> audit_clocks(const std::vector<int>& events) {
+    std::map<int, int> last;
+    std::vector<int> violations;
+    for (int i = 0; i + 1 < static_cast<int>(events.size()); i += 2) {
+        int& last_stamp = last[events[i]];
+        if (events[i + 1] < last_stamp) {
+            violations.push_back(i / 2);
+        } else {
+            last_stamp = events[i + 1];
+        }
+    }
+    return violations;
+}`],
+  examd02: [`std::vector<int> bracket(const std::vector<int>& times, int target, int span) {
+    int i = std::upper_bound(times.begin(), times.end(), target) - times.begin();
+    if (!i || i == static_cast<int>(times.size()) || times[i] - times[i - 1] > span) {
+        return {};
+    }
+    return {i - 1, i};
+}`],
+  examd03: [`std::vector<int> flaky(const std::vector<int>& codes) {
+    std::vector<int> indices;
+    for (int i = 1; i < static_cast<int>(codes.size()); i += 2) {
+        if (codes[i - 1] && !codes[i]) {
+            indices.push_back(i / 2);
+        }
+    }
+    return indices;
+}`],
+  examd04: [`std::vector<int> sums(const std::vector<int>& stream) {
+    std::vector<int> sums;
+    for (int i = 0; i < static_cast<int>(stream.size());) {
+        int length = stream[i++], sum = 0;
+        if (i + length > static_cast<int>(stream.size())) {
+            break;
+        }
+        while (length--) {
+            sum += stream[i++];
+        }
+        sums.push_back(sum);
+    }
+    return sums;
+}`],
+  examd05: [`std::vector<int> limit_bytes(const std::vector<int>& sizes, int cap) {
+    std::deque<int> queue;
+    int used = 0;
+    for (int size : sizes) {
+        if (size <= cap) {
+            while (!queue.empty() && used + size > cap) {
+                used -= queue.front();
+                queue.pop_front();
+            }
+            queue.push_back(size);
+            used += size;
+        }
+    }
+    std::vector<int> retained(queue.begin(), queue.end());
+    retained.push_back(sizes.size() - queue.size());
+    return retained;
+}`],
+  examd06: [`std::vector<int> merge_ranges(const std::vector<int>& bounds) {
+    std::vector<std::pair<int, int>> ranges;
+    for (int i = 1; i < static_cast<int>(bounds.size()); i += 2) {
+        if (bounds[i - 1] < bounds[i]) {
+            ranges.emplace_back(bounds[i - 1], bounds[i]);
+        }
+    }
+    std::sort(ranges.begin(), ranges.end());
+    std::vector<int> merged;
+    for (auto [start, stop] : ranges) {
+        if (merged.empty() || merged.back() < start) {
+            merged.push_back(start);
+            merged.push_back(stop);
+        } else {
+            merged.back() = std::max(merged.back(), stop);
+        }
+    }
+    return merged;
+}`],
+  examd07: [`std::vector<int> schedule(const std::vector<int>& segments) {
+    std::vector<int> times;
+    int elapsed = 0;
+    for (int i = 1; i < static_cast<int>(segments.size()); i += 2) {
+        int speed = segments[i];
+        if (speed > 0) {
+            elapsed += (segments[i - 1] + speed - 1) / speed;
+            times.push_back(elapsed);
+        }
+    }
+    return times;
+}`],
+  examd08: [`int disorder(const std::vector<int>& ids) {
+    int prev = -1;
+    for (int i = 0; i < static_cast<int>(ids.size()); i++) {
+        if (ids[i] >= 0 && ids[i] < prev) {
+            return i;
+        }
+        prev = ids[i];
+    }
+    return -1;
+}`],
+  examd09: [`int worst_window(const std::vector<int>& delays, int width) {
+    if (width <= 0) {
+        return -1;
+    }
+    int faults = 0, peak = -1, begin_index = -1;
+    for (int i = 0; i < static_cast<int>(delays.size()); i++) {
+        faults += delays[i] < 0;
+        if (i >= width) {
+            faults -= delays[i - width] < 0;
+        }
+        if (i + 1 >= width && faults > peak) {
+            peak = faults;
+            begin_index = i - width + 1;
+        }
+    }
+    return begin_index;
+}`],
+  examd10: [`int release_version(const std::vector<int>& reports, int ntests) {
+    std::map<int, int> count;
+    std::set<int> bad;
+    for (int i = 1; i < static_cast<int>(reports.size()); i += 2) {
+        count[reports[i - 1]]++;
+        if (reports[i]) {
+            bad.insert(reports[i - 1]);
+        }
+    }
+    int best = -1;
+    for (auto [version, runs] : count) {
+        if (runs >= ntests && !bad.count(version)) {
+            best = version;
+        }
+    }
+    return best;
+}`],
+  exame01: [`std::vector<int> denoise(const std::vector<int>& values) {
+    std::vector<int> filtered;
+    for (int i = 2; i < static_cast<int>(values.size()); ++i) {
+        std::vector<int> window{values[i - 2], values[i - 1], values[i]};
+        std::sort(window.begin(), window.end());
+        filtered.push_back(window[1]);
+    }
+    return filtered;
+}`],
+  exame02: [`std::vector<int> backlog(const std::vector<int>& incoming, int service) {
+    int pending = 0, peak = 0;
+    for (int n : incoming) {
+        pending = std::max(0, pending + n - service);
+        peak = std::max(peak, pending);
+    }
+    return {peak, pending};
+}`],
+  exame03: [`std::vector<int> complete(const std::vector<int>& events) {
+    int active = 0, bad = 0;
+    for (int e : events) {
+        if (e > 0) {
+            if (!active) {
+                active = e;
+            }
+        } else if (active == -e) {
+            active = 0;
+        } else {
+            ++bad;
+        }
+    }
+    return {bad, active};
+}`],
+  exame04: [`std::vector<int> stuff(const std::vector<int>& data) {
+    std::vector<int> encoded{126};
+    for (int byte : data) {
+        if (byte == 125 || byte == 126) {
+            encoded.push_back(125);
+            byte ^= 32;
+        }
+        encoded.push_back(byte);
+    }
+    encoded.push_back(126);
+    return encoded;
+}`],
+  exame05: [`std::vector<int> adc12(const std::vector<int>& bytes) {
+    std::vector<int> values;
+    for (int i = 1; i < static_cast<int>(bytes.size()); i += 2) {
+        int raw = bytes[i - 1] + ((bytes[i] & 15) << 8);
+        values.push_back(raw >= 2048 ? raw - 4096 : raw);
+    }
+    return values;
+}`],
+  exame06: [`std::vector<int> read_many(const std::vector<int>& ops) {
+    int pending = 0;
+    std::vector<int> results;
+    for (int operation : ops) {
+        if (operation > 0) {
+            pending += operation;
+        } else {
+            int take = std::min(pending, -operation);
+            pending -= take;
+            results.push_back(take ? take : -11);
+        }
+    }
+    return results;
+}`],
+  exame07: [`std::vector<int> unwind(const std::vector<int>& rc) {
+    std::vector<int> order;
+    for (int i = 0; i < static_cast<int>(rc.size()); i++) {
+        if (rc[i]) {
+            while (i > 0) {
+                order.push_back(--i);
+            }
+            break;
+        }
+    }
+    return order;
+}`],
+  exame08: [`#include <cstdlib>
+std::vector<int> plausible(const std::vector<int>& speed, int limit) {
+    int last = -1;
+    std::vector<int> indices;
+    for (int i = 0; i < static_cast<int>(speed.size()); ++i) {
+        if (speed[i] >= 0 && (last < 0 || std::abs(speed[i] - last) <= limit)) {
+            last = speed[i];
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}`],
+  exame09: [`std::vector<int> latest_by_device(const std::vector<int>& events) {
+    std::map<int, int> positions;
+    std::vector<int> latest;
+    for (int i = 1; i < static_cast<int>(events.size()); i += 2) {
+        int device = events[i - 1];
+        if (!positions.count(device)) {
+            positions[device] = latest.size();
+            latest.push_back(events[i]);
+        } else {
+            latest[positions[device]] = events[i];
+        }
+    }
+    return latest;
+}`],
+  exame10: [`std::vector<int> transit(const std::vector<int>& events) {
+    std::set<int> active;
+    for (int event : events) {
+        if (event > 0) {
+            active.insert(event);
+        } else {
+            active.erase(-event);
+        }
+    }
+    return {active.begin(), active.end()};
+}`],
+};
+
+function example13(k, fill = false) {
+  const [sample, hole] = references13[k];
+  // Include everything required by the appended exercise driver, even when
+  // students replace the whole file with the example.
+  const includes = new Set(['#include <iostream>', '#include <string>', '#include <vector>']);
+  const headers = {
+    algorithm:'min|max|count_if|sort|stable_sort|lower_bound|upper_bound|find|find_if',
+    limits:'numeric_limits', cstddef:'size_t', memory:'make_unique',
+    map:'map', set:'set', deque:'deque', optional:'optional', utility:'pair|move',
+    sstream:'istringstream'
+  };
+  for(const [header,names] of Object.entries(headers)) {
+    if(new RegExp('std::(?:'+names+')\\b').test(sample)) includes.add('#include <'+header+'>');
+  }
+  const body = sample.replace(/^#include .+\n/gm, line=>{includes.add(line.trim());return ''});
+  return [...includes].sort().join('\n')+'\n\n'+(fill?body.replace(hole,'__TODO__'):body)+'\n';
+}
+
+function design13(k) {
+  const notes = {
+    digit:'字符界限写成字符常量，两个比较分别说明上下界。这样读者不需要记住 ASCII 编码。',
+    number:'value 保存已读前缀的数值。题目保证至多六位，因此这里用 int。放宽长度后需要先检查溢出。',
+    strict:'空串和非法字符尽早返回，让正常累积路径保持简单。这里的 -1 来自题目约定。',
+    commit:'局部变量保存未完成的计算。只有所有字符都合法，调用方才会观察到新结果。',
+    bound:'上限由 16 位类型推导，名称说明常量的含义。等于上限也要接受。[[nodiscard]] 提醒调用者使用判断结果。',
+    generic:'static_assert 在编译时限制模板类型。numeric_limits 让同一段逻辑适用于不同位宽。',
+    tmpl:'先检查再乘加，最后一次性写回。每个字符只读一次，时间 O(n)，额外空间 O(1)。试着解释为什么循环里不能更新 out。',
+    vec:'Sample 将 ID 和时间绑定在一起，只有读齐一对才入队。移动对象后不再读取旧值。',
+    file:'以 getline 的返回值控制循环，最后一行即使没有换行符也会被处理。这里沿用题目对有效 CSV 的约定。',
+    d02:'先定位不早于相机时刻的候选，再检查前驱。两个方向分别检查迭代器边界，平局时保留更早帧。',
+    d08:'哈希表只用于查询，输出仍按录制顺序生成。用额外空间换取平均线性时间。',
+    moved05:'用独立状态记录是否关闭。关闭与队列为空是两个条件，已有消息仍需要消费。',
+    e03:'先计算实际写入量，推进指针时先提升到更宽类型，取模后再转回接口要求的 int。',
+    e04:'多项式用具名常量，位操作使用无符号数。将最低位判定从移位表达式中分离，便于对照协议。',
+    fixe05:'先验证偏移，再用剩余长度判断字段是否完整，避免有符号加法溢出。'
+  };
+  return notes[k] || tips11[k][1] || tips11[k][0] || '逐条检查输入约束、失败分支和返回值。';
+}
+
+// Defective starter functions intentionally preserve the original ticket behaviour.
+const tickets13 = {
+  bug0: `std::vector<int> keep(const std::vector<int>& a, int cap) {
+    return a;
+}`,
+  bug1: `int decide(bool stop, int pending) {
+    return pending ? 1 : 0;
+}`,
+  bug2: `int nearest(const std::vector<int>& gps, int camera, int limit) {
+    int x = -1;
+    for (int t : gps) {
+        if (std::abs(t - camera) <= limit &&
+            (x < 0 || std::abs(t - camera) <= std::abs(x - camera))) {
+            x = t;
+        }
+    }
+    return x;
+}`,
+  bug3: `std::vector<std::string> feed(std::string& tail, const std::string& block) {
+    tail.clear();
+    std::vector<std::string> r;
+    for (char c : block) {
+        if (c == '|') {
+            r.push_back(tail);
+            tail.clear();
+        } else {
+            tail += c;
+        }
+    }
+    return r;
+}`,
+  bug4: `std::vector<int> push_bytes(int cap, int pos, int used, int n) {
+    return {n, (pos + n) % cap};
+}`,
+  bug5: `int decode_speed(int id, int len, int lo, int hi) {
+    return id == 0x123 && len >= 2 ? hi * 256 + lo : -1;
+}`,
+  bug6: `std::vector<int> unique_rows(const std::vector<std::string>& rows) {
+    std::set<std::string> s;
+    std::vector<int> r;
+    for (int i = 0; i < static_cast<int>(rows.size()); i++) {
+        if (s.insert(rows[i].substr(rows[i].rfind(' ') + 1)).second) {
+            r.push_back(i);
+        }
+    }
+    return r;
+}`,
+  fixd01: `int field(const std::string& s) {
+    int n = -1;
+    std::istringstream(s) >> n;
+    return n;
+}`,
+  fixd02: `int aligned(int a, int offset, int t, int limit) {
+    return a + offset - t <= limit;
+}`,
+  fixd03: `int tested(int planned, int ran, int failed) {
+    return !failed;
+}`,
+  fixd04: `int closes(const std::vector<int>& ids) {
+    return std::count_if(ids.begin(), ids.end(), [](int n) { return n > 0; });
+}`,
+  fixd05: `int action(int stop, int left) {
+    return stop ? 2 : (left ? 1 : 0);
+}`,
+  fixd06: `int messages(const std::vector<int>& ts, int a, int b) {
+    std::set<int> s;
+    for (int t : ts) {
+        if (t >= a && t <= b) {
+            s.insert(t);
+        }
+    }
+    return s.size();
+}`,
+  fixd07: `long long delay_ms(int delta, int factor) {
+    return unsigned(delta) * unsigned(factor);
+}`,
+  fixd08: `std::vector<int> last_n(const std::vector<int>& ids, int depth) {
+    return {ids.begin(), ids.begin() + std::min(depth, static_cast<int>(ids.size()))};
+}`,
+  fixd09: `int average(const std::vector<int>& a) {
+    if (a.empty()) {
+        return -1;
+    }
+    int s = 0;
+    for (int x : a) {
+        s += std::max(x, 0);
+    }
+    return s / static_cast<int>(a.size());
+}`,
+  fixd10: `int publish(int total, int unique_count, int lost, int duplicate) {
+    return total == unique_count + lost;
+}`,
+  fixe01: `int percent(int v) {
+    return v * 100 / 256;
+}`,
+  fixe02: `int balanced(int rx, int tx, int queued, int busy, int lost) {
+    return rx == tx + queued + lost;
+}`,
+  fixe03: `int used_bytes(int cap, int read, int write, int full) {
+    return (write - read + cap) % cap;
+}`,
+  fixe04: `std::vector<int> pack_crc(int crc) {
+    return {crc >> 8, crc & 255};
+}`,
+  fixe05: `int in_bounds(int size, int off, int len) {
+    return off <= size;
+}`,
+  fixe06: `int wakeups(const std::vector<int>& ops) {
+    return std::count(ops.begin(), ops.end(), 1);
+}`,
+  fixe07: `int probe_ok(int ok, int id, int wanted) {
+    return id == wanted;
+}`,
+  fixe08: `int mmps(int raw) {
+    return raw / 100 * 2500 / 9;
+}`,
+  fixe09: `int session_count(const std::vector<int>& ids) {
+    std::set<int> s(ids.begin(), ids.end());
+    s.erase(-1);
+    return s.size();
+}`,
+  fixe10: `int mismatch(const std::vector<int>& counts) {
+    int d = 0;
+    for (int i = 0; i < static_cast<int>(counts.size()); i += 2) {
+        d += counts[i] - counts[i + 1];
+    }
+    return d ? 0 : -1;
+}`,
+};
+
+
+function signature13(k) {
+  return problems10[k].code.split('using namespace std;')[1].split(' {\n')[0].trim()
+    .replace(/\b(string|istream|vector)\b/g,'std::$1')
+    .replace(/,\s*/g,', ').replace('template<class T>', 'template <typename T>')
+    .replace('struct Sample { std::string id; int ms; };', 'struct Sample {\n    std::string id;\n    int ms = 0;\n};\n');
+}
+function starter13(k, blank = false) {
+  const q = problems10[k];
+  const includes = new Set(q.code.match(/^#include .+$/gm));
+  if(k==='bug2') includes.add('#include <cstdlib>');
+  const headers = [...includes].sort().join('\n')+'\n\n';
+  if(blank) return headers+'// 独立写出接口与实现\n';
+  if(tickets13[k]) return headers+tickets13[k]+'\n';
+  return headers+signature13(k)+' {\n'+q.code.split(' {\n').at(-1);
+}
+
+// Keep positions stable while ignoring comments and literals during pattern checks.
+function mask13(source) {
+  return source.replace(/^[ \t]*#\s*include[^\n]*|\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/gm,
+    token => /^'[09]'$/.test(token) ? token : token.replace(/[^\n]/g, ' '));
+}
+function feedback13(k, source, result, cases, first) {
+  const lines = source.split('\n');
+  const clean = mask13(source);
+  const lineAt = index => clean.slice(0, index).split('\n').length;
+  const note = (title, why, fix, line, evidence = '', patch = null) => ({
+    title, why, fix, evidence, patch,
+    line: lines[line - 1] !== undefined ? line : 0,
+    snippet: lines[line - 1]?.trim().slice(0, 240) || ''
+  });
+  const message = result.message || result.diagnostics || '';
+  const diagnostic = message.match(/(exercise|tests)\.cpp:(\d+):(\d+): (?:fatal )?error: (.+)/);
+  if (result.phase === 'compile' || diagnostic) {
+    const text = diagnostic?.[4] || message.split('\n')[0];
+    if (diagnostic?.[1] === 'tests') {
+      return note('测试入口无法调用你的函数', text, '对照题目模板检查函数名、参数类型和顺序，确认函数已闭合。系统会追加 main，无需再定义它。');
+    }
+    let why = '先修复第一条报错，后面的错误可能由它引起。';
+    if (/expected ';'/.test(text)) why = '编译器在这里还在等语句结束。检查这一行末尾和上一条语句，结构体定义结束后也需要分号。';
+    else if (/undeclared|unknown type|no member named/.test(text)) why = '编译器在当前作用域找不到这个名字。检查大小写、声明位置、头文件和 std:: 前缀。';
+    else if (/expected .*[\)\]}]/.test(text)) why = '从这里向前配对括号，特别留意最后一个 if、循环或函数的结束位置。';
+    else if (/no matching|cannot initialize|cannot bind|no viable|invalid operands/.test(text)) why = '写下表达式两侧的实际类型，再核对接口。非常量左值引用需要可修改的变量。';
+    else if (/return/.test(text)) why = '核对函数声明的返回类型，逐一检查成功与失败分支返回的值。';
+    else if (/redefinition/.test(text)) why = '同一作用域出现了重复定义。只保留一份实现，系统已提供 main。';
+    return note('编译器首个错误', text, why, Number(diagnostic?.[2]), diagnostic ? '第 '+diagnostic[3]+' 列是编译器发现问题的位置，根因可能在前面。' : '');
+  }
+  const warning = message.match(/exercise\.cpp:(\d+):\d+: warning: (.+)/);
+  if (first < 0 && result.type !== 'error' && !result.message) {
+    if (warning) return note('通过后再看一条编译警告', warning[2], '检查这条警告指向的分支或变量，修改后再跑全部测试。', +warning[1]);
+    const style = [
+      [/\b(?:strcpy|sprintf|gets)\s*\(/, '这里的写入接口没有显式的目标容量。', '优先用 std::string 组织文本，确保写入前已检查容量。'],
+      [/\bnew\s+\w+/, '这段代码直接分配了内存。', '检查每一条提前返回路径的释放责任，优先用容器或智能指针表达所有权。'],
+      [/\b(?:if|for|while)\s*\([^()\n]*\)\s*(?:return\b|break\b|continue\b)/, '单行分支没有花括号，以后加一行时容易改变执行范围。', '给分支加上花括号，并把每条语句单独放一行。'],
+      [/^using\s+namespace\s+std\s*;/m, '全局 using namespace std 会把标准库名字引入包含它的文件。', '项目头文件中使用 std:: 前缀。练习允许旧模板，参考实现展示了迁移后的写法。']
+    ];
+    for (const [pattern, why, fix] of style) {
+      const match = pattern.exec(clean);
+      if (match) return note('通过后的代码审查', why, fix, lineAt(match.index));
+    }
+    return note('通过后的自测', '当前测试全部通过。', '再构造一组边界输入，解释每个提前返回的条件，确认没有依赖样例常量。');
+  }
+
+  const runtime = first < 0 || result.outputs?.[first]?.exit;
+  const [input, want] = cases[first] || [];
+  const actual = result.outputs?.[first]?.text || '';
+  const tokens = s => String(s).match(/\S+/g) || [];
+  let evidence = '';
+  if (result.phase==='run' && cases[result.caseIndex]) {
+    evidence = '运行中断于测试 '+(result.caseIndex+1)+' · 输入 '+(cases[result.caseIndex][0]||'（空）').slice(0,110);
+  }
+  if (first >= 0) {
+    const expected = tokens(want), got = tokens(actual);
+    let pos = 0;
+    while (pos < expected.length && expected[pos] === got[pos]) pos++;
+    const short = x => x === undefined ? '（没有这一项）' : x.slice(0, 60);
+    evidence = '测试 '+(first+1)+' · 输入 '+(input || '（空）').slice(0, 110);
+    if (!runtime) evidence += '。第 '+(pos+1)+' 项应为 '+short(expected[pos])+'，实际为 '+short(got[pos])+'。';
+    else evidence += '，程序退出码 '+result.outputs[first].exit+'。';
+  }
+  const suspect = (match, why, fix, pair, title = '优先排查') => {
+    const index = match.index + (pair ? match[0].indexOf(pair[0]) : 0);
+    const patch = pair && index >= match.index ? {index, from:pair[0], to:pair[1]} : null;
+    return note(title, why, fix, lineAt(index), evidence, patch);
+  };
+  let m;
+  if ((m = /\b(?:for|while)\s*\([^;\n)]*(?:;[^;\n]*)?<=\s*\w+\.size\(\)/.exec(clean))) {
+    return suspect(m, '长度为 N 的容器最后一个合法下标是 N−1。等于 size() 时若仍用下标访问，就会越界。', '拿空容器和单元素容器追踪最后一轮，确认循环体是否需要执行。', ['<=','<']);
+  }
+  if ((m = /\bif\s*\(\s*\w+\s*=(?!=)/.exec(clean))) {
+    return suspect(m, '单个等号会写入变量，然后用赋值结果判断真假。', '若意图是比较两个值是否相等，应使用 ==。', ['=','==']);
+  }
+  if (runtime) {
+    const timeout = /超时|64 KB/.test(message);
+    const risk = timeout ? /\b(?:while|for)\s*\(/ : /\.(?:front|back|pop_front|pop_back|at)\s*\(|\w+\[[^\]\n]+\]/;
+    m = risk.exec(clean);
+    return note(timeout ? '运行被中断' : '程序未正常结束', timeout ? '检查每次循环能否推进，特别是 continue 前是否更新了下标。' : '先检查空容器、下标和整数除数。运行环境没有提供精确的崩溃行号。',
+      '缩小输入，用 std::cerr 输出进入和离开可疑分支时的状态。'+(m?'下面定位的是排查起点。':''), m && lineAt(m.index), evidence);
+  }
+  const q = problems10[k];
+  if (!q.original && !k.startsWith('bug') && (clean.trim() === mask13(q.code).trim() || clean.trim() === mask13(starter13(k)).trim()) && (m=/return\b/.exec(clean))) {
+    return suspect(m, '当前仍是模板里的占位返回值，输入变化时结果不会变。', tips11[k][0]+' 先写出这组输入应该进入的分支。');
+  }
+  if ((m = /(?:'0'|\b0)\s*<=?\s*\w+\s*<=?\s*(?:'9'|9\b)/.exec(clean))) {
+    return suspect(m, 'C++ 会先算左侧比较，得到 0 或 1，再拿这个结果和右端比较，原字符已经丢失。', '拆成两次独立比较，用 && 连接。用字符 /、0 和 : 验证。');
+  }
+  if (['digit','number','strict','commit','tmpl','fixd01'].includes(k)) {
+    if ((m = /\b\w+\s*(?:>=?|<=?)\s*(?:0|9)\b(?!\.)/.exec(clean)) && k==='digit') {
+      return suspect(m, '输入是字符。ASCII 中字符 0 的编码是 48，和整数 0 不相等。', "界限用字符常量 '0'、'9'。先预测字符 0 代入两次比较的结果。");
+    }
+    for (const [pattern, pair, why] of [
+      [/>=?\s*'0'\s*\|\|\s*\w+\s*<=?\s*'9'/, ['||','&&'], '用或连接两个区间内条件时，字母 a 也满足左侧。合法字符必须同时满足两个边界。'],
+      [/<\s*'0'\s*&&\s*\w+\s*>\s*'9'/, ['&&','||'], '字符不可能同时小于 0 又大于 9。任一方向越界就应拒绝。']
+    ]) if ((m=pattern.exec(clean))) return suspect(m, why, '把两侧条件分别写成真假值，再检查连接方式。', pair);
+    if (k==='digit' && (input==='0'||input==='9')) {
+      const low = input==='0';
+      m=(low?/\w+\s*>\s*'0'/ : /\w+\s*<\s*'9'/).exec(clean);
+      if(m) return suspect(m,'严格比较会排除字符 '+input+' 本身。','画出闭区间，并测试两个端点及其相邻字符。',low?['>','>=']:['<','<=']);
+    }
+    if (['commit','tmpl'].includes(k) && want.startsWith('0 ') && tokens(actual)[1]!==tokens(want)[1] &&
+        (m=/\bout\s*(?:[+*]?=(?!=)|\+\+)/.exec(clean))) {
+      return suspect(m,'失败时 out 应保持 '+tokens(want)[1]+'。检查这里是否在所有校验结束前就写回了部分结果。','先用局部变量累积，成功后只写回一次。用末尾有 x 的输入复测。');
+    }
+    if (['number','strict','commit','tmpl'].includes(k) && (m=/\*\s*10\s*\+\s*([a-zA-Z_]\w*)\s*;/.exec(clean)) &&
+        new RegExp('\\bchar\\s+'+m[1]+'\\b').test(clean)) {
+      return suspect(m,'这里把字符直接加到了累积值上。若它仍是原始字符，字符 1 会贡献 49。',"确认字符合法后减去 '0'。用 12 手推每次循环的结果，应依次为 1 和 12。");
+    }
+  }
+  if (['strict','commit','tmpl'].includes(k)) {
+    const empty = k==='strict' ? !input : k==='commit' ? input.endsWith('\n') : !/\s/.test(input);
+    if (empty && !/\.empty\s*\(|\.size\s*\(|\.length\s*\(/.test(clean) && (m=/\b(?:for|while)\s*\(/.exec(clean))) {
+      return suspect(m,'空文本不会进入循环，循环体里的校验也不会执行。','手推零次迭代后的返回路径，在循环前处理空输入。');
+    }
+  }
+  if (['bound','generic','tmpl'].includes(k)) {
+    const parts = tokens(input), bits = k==='bound' ? 16 : Number(parts.shift());
+    const digits = parts.join(''), max = 2 ** bits - 1;
+    if (/^\d+$/.test(digits)) {
+      const value = Number(digits);
+      const why = bits+' 位上限为 '+max+'，'+digits+(value===max?' 恰好到达上限，仍然合法。':value>max?' 已超出上限。':' 在范围内。');
+      if (bits===32 && (m=/\b65535[uU]?\b/.exec(clean))) return suspect(m,why+' 代码里出现了固定的 16 位上限。','用 std::numeric_limits<T>::max() 取得目标类型上限。');
+      if (value===max) {
+        const comparison=k==='tmpl'?/>=\s*\(?\s*(?:std::)?(?:numeric_limits|kMaxValue|max|limit|65535|4294967295)/:/<\s*\(?\s*(?:std::)?(?:numeric_limits|kMaxValue|max|limit|65535|4294967295)/;
+        if ((m=comparison.exec(clean))) return suspect(m, why, '区分“达到上限”和“超出上限”。分别代入上限和上限加一。',k==='tmpl'?['>=','>']:['<','<=']);
+      }
+      if (value>max && (m=/\w+\s*\*\s*10[uU]?\s*\+/.exec(clean))) return suspect(m,why+' 如果先用目标类型乘加再比较，结果可能已经回绕。','在乘法前用 (上限 − 下一位) / 10 判断当前值。');
+      evidence += ' '+why;
+    }
+  }
+
+  const rules = [
+    [['bug0'],/\breturn\s+a\s*;/,'函数直接返回了全部输入，容量没有影响输出。','用容量为 0 和 1 的情况推演该留下哪几条消息。'],
+    [['bug1'],/pending\s*\?\s*1\s*:\s*0/,'这个返回值只有两种可能，无法表示“已排空并退出”。','先判断是否仍有积压，再区分等待和退出。'],
+    [['bug2'],/<=\s*(?:std::)?abs\s*\(/,'距离相同时，后来的候选会覆盖前面的候选。','按时间升序遍历时，只有距离更小才需要更新。',['<=','<']],
+    [['bug5'],/id\s*==\s*0x123/,'此处只识别 0x123，另一个帧标识的字节顺序不同。','先统一检查长度，再按帧标识分别解释字节序。'],
+    [['bug6'],/\.substr\s*\(/,'截取行尾字段后，来源不同的消息可能得到相同的键。','先写下完整的去重键，再看应该保存整行还是一个字段。'],
+    [['fixd01'],/\bistringstream\s*\(/,'流提取允许前导空格，也可能只消费合法前缀。','用 12x 和带空格的数字检查是否验证了全部字符。'],
+    [['fixd02'],/\boffset\s*-\s*t\s*<=/,'负偏差即使绝对值很大也能通过单侧比较。','用同样大小的正负偏差各测一次。'],
+    [['fixd03'],/return\s+!failed\s*;/,'零失败也可能是根本没跑测试。','检查计划数、实际执行数和失败数三者的关系。'],
+    [['fixd05'],/return\s+stop\s*\?/,'先检查停止标志可能直接跳过尚未消费的任务。','同时令 stop 和 left 非零，先判断队列能否退出。'],
+    [['fixd07'],/unsigned\s*\(\s*delta/,'转换为 unsigned 会改变负数的含义，乘法也可能在提升到 long long 前回绕。','在乘法之前把一个操作数提升为有符号的 long long。'],
+    [['fixd08'],/return\s*\{\s*ids\.begin\(/,'返回范围从开头起算，保留的是最旧记录。','从末尾反推起点，保留数量最多等于现有长度。'],
+    [['fixd09'],/\/\s*(?:static_cast<int>|int)\s*\(\s*a\.size/,'把无效样本计入分母会拉低平均值。','分别维护有效样本的总和与数量，检查没有有效值的分支。'],
+    [['fixe04'],/return\s*\{\s*crc\s*>>/,'右移 8 位先取出了高字节。','用 0x1234 检查协议要求先发送 0x34 还是 0x12。'],
+    [['fixe05'],/return\s+off\s*<=\s*size\s*;/,'偏移合法只能说明起点在边界内，字段末尾仍可能越界。','当 off 等于 size 时，分别试试长度 0 和 1。'],
+    [['fixe06'],/\bcount\s*\(\s*ops/,'写入次数和从空队列变为非空的次数不同。','记录写入前的队列长度，用连续两次写入验证唤醒次数。'],
+    [['fixe07'],/return\s+id\s*==\s*wanted\s*;/,'读取失败时，旧的设备 ID 也可能恰好匹配。','测试 ID 相同但读操作失败的情况。'],
+    [['fixe09'],/\.erase\s*\(\s*-1/,'最后删除标记无法恢复不同会话的边界。','顺序处理每一项，在会话切换时重置去重集合。'],
+    [['fixe10'],/\+=\s*counts\s*\[/,'不同设备的正负差值可能相互抵消。','用两组偏差分别为 1 和 −1 的记录检查，逐组比对并报告最早异常。'],
+    [['d05','bug0'],/\.pop_back\s*\(/,'从队尾移除会丢掉刚到的消息。','按顺序画出入队前后的元素，容量超限时应从最早的一端移除。',['pop_back','pop_front']],
+    [['d06','moved06'],/<=\s*(?:stop|hi)\b/,'半开区间不包含终点，等于终点的帧会多选。','用时间恰好等于 stop 的单帧测试。',['<=','<']],
+    [['d06','stepd06','moved06'],/\bsort\s*\(/,'普通排序不保证相同时间的帧维持原顺序。','检查排序比较器与相同时间的处理。',['sort','stable_sort']],
+    [['moved02'],/\blower_bound\s*\(/,'lower_bound 停在第一条大于等于目标时间的帧，直接取前一帧会漏掉所有同时间帧。','用三条相同时间戳验证。要找最后一条不晚于目标的帧，先定位第一条更晚的帧，再检查能否回退。',['lower_bound','upper_bound']],
+    [['d04','bug3'],/\btail\s*\.\s*clear\s*\(/,'如果在每次进入函数时清空 tail，会丢失跨块的半条消息。','分两次喂入 a 和 b|，应拼成 ab。只在确认边界后清空。'],
+    [['e06'],/>\s*window\b/,'间隔刚好等于窗口也应接受。','将相邻两次事件的间隔设为窗口值，再缩短一个单位。',['>','>=']],
+    [['fixe05'],/\boff\s*\+\s*len\b/,'偏移和长度相加可能超出 int 的范围，导致比较失去意义。','先检查偏移，再比较长度和剩余容量。'],
+    [['fixd06'],/\bset\s*</,'集合会合并重复时间戳，但同一时刻可能有多条消息。','分别统计每条落在闭区间内的记录。'],
+    [['fixe03'],/\bwrite\s*-\s*read\b/,'读写位置相等既可能是空，也可能是满。','在两个指针相等时，分别令 full 为 0 和 1 验算。'],
+    [['e03','bug4'],/\bpos\s*\+\s*n\b/,'请求字节数可能大于剩余空间。','只按实际写入量推进写指针，然后按容量取模。'],
+    [['fixe08'],/\braw\s*\/\s*100\b/,'整数除法提前截断了不足 100 的部分。','先约分，再用足够宽的整数做乘法，最后除。']
+  ];
+  for (const [ids, pattern, why, fix, pair] of rules) {
+    if (ids.includes(k) && (m=pattern.exec(clean))) return suspect(m, why, fix, pair);
+  }
+  if (warning && !/unused/.test(warning[2])) return note('检查编译警告', warning[2], '确认这条警告是否改变了当前用例的执行路径。'+tips11[k][0], +warning[1], evidence);
+  if ((m=/\bcout\s*<</.exec(clean))) return suspect(m,'标准输出也参与判分。额外的调试输出会改变结果项的位置。','尝试将调试输出改到 std::cerr，保留测试入口负责打印结果。',['cout','cerr']);
+  // Only offer a controlled experiment when the comparison is unambiguous.
+  const ops = [...clean.matchAll(/(?<![<>=!])(?:<=|>=|==|!=|&&|\|\||[<>](?![<>=]))/g)]
+    .filter(op => /\b(?:if|return|while)\b/.test(clean.slice(Math.max(0,op.index-90),op.index).split(/[;{}\n]/).at(-1)) &&
+      !/^(?:vector|set|map|optional|numeric_limits|static_cast)\s*$/.test(clean.slice(0,op.index).split(/\W/).at(-1)));
+  if (ops.length===1) {
+    const flip={'<':'<=','>':'>=','<=':'<','>=':'>','==':'!=','!=':'==','&&':'||','||':'&&'};
+    const op=ops[0];
+    return suspect(op, '找到一处可单独验证的条件 '+op[0]+'，仅凭输出还不能确定它是根因。',tips11[k][0]+' 先代入失败输入，比较修改前后条件的真假。',[op[0],flip[op[0]]],'条件验证');
+  }
+  const returns = [...clean.matchAll(/\breturn\s+[^;]+;/g)];
+  const anchor = returns.length===1 ? lineAt(returns[0].index) : 0;
+  return note('从首个差异反推', anchor?'从唯一的返回语句向前追踪，检查它依赖的变量。':'这组结果还不足以锁定具体语句。',
+    tips11[k][0]+' 用 std::cerr 打印第一次出现差异前的中间值，逐步缩小范围。',anchor,evidence);
+}
+
+function renderFeedback13(report, source, q, passed) {
+  const host = $('why11');
+  host.replaceChildren();
+  host.classList.toggle('reviewPass13',passed);
+  function add(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    host.append(node);
+    return node;
+  }
+  add('strong',report.title+(report.line?' · 第 '+report.line+' 行':''));
+  if(report.evidence) add('p',report.evidence);
+  if(report.snippet) add('pre',report.snippet);
+  add('p',report.why);
+  add('p','建议练习　'+report.fix);
+  const area = $('code10');
+  if(report.line) add('button','定位到第 '+report.line+' 行').onclick = () => {
+    if(area.value!==source)return;
+    const lines = source.split('\n');
+    const start = lines.slice(0,report.line-1).reduce((n,s)=>n+s.length+1,0);
+    area.focus();
+    area.setSelectionRange(start,start+lines[report.line-1].length);
+    area.scrollTop = Math.max(0,(report.line-3)*parseFloat(getComputedStyle(area).lineHeight));
+  };
+  if(!report.patch) return;
+  const {index,from,to} = report.patch;
+  if(source.slice(index,index+from.length)!==from)return;
+  const check = add('button','试验 '+from+' → '+to+'（保留原稿）');
+  const status = add('p','仅在副本中复跑本题测试，不计分。');
+  check.onclick = () => {
+    if(busy10 || area.value!==source || !check.isConnected)return;
+    const trial = source.slice(0,index)+to+source.slice(index+from.length);
+    clearTimeout(delay10);
+    check.disabled = true;
+    $('run10').disabled=true;
+    const update = text => {status.textContent = text};
+    run10(trial+q.driver,q.cases.map(c=>c[0]),update,v=>{
+      if(!check.isConnected || area.value!==source)return;
+      $('run10').disabled=false;
+      check.disabled=false;
+      if(v.type==='error'){update('这项改动未能完成测试，不能据此判断。原稿未改动。');return}
+      const failed = v.outputs.flatMap((o,i)=>!o.exit && norm10(o.text)===norm10(q.cases[i][1])?[]:[i+1]);
+      const count = q.cases.length-failed.length;
+      update('副本通过 '+count+' / '+q.cases.length+' 组。'+(count===q.cases.length?'只改这一处就通过了现有用例。请解释原因并自己修改原稿，重新提交。':'测试 '+failed.join('、')+' 仍未通过，不能将这项改动直接当作答案。'));
+    });
+  };
+}
+
 // Learning history is separate from the legacy notebook and project drafts.
 const day11=(add=0)=>{let d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+'-'+two9(d.getMonth()+1)+'-'+two9(d.getDate())};
 const dates11=[1,3,7,14,30];
@@ -3287,23 +4944,23 @@ function coach11(k,mode){
  const sample=host.querySelector('details');
  if(mode==='blind'||mode==='exam'){
   sample.remove();
-  const signature=q.code.split('using namespace std;')[1].split(' {\n')[0].trim();
+  const signature=signature13(k);
   host.querySelector('.tools10').insertAdjacentHTML('beforebegin','<p>按下列接口独立实现。系统提供 main。重写模式复习原题，限时模式使用迁移需求。</p><pre>'+esc(signature)+'</pre>');
  }else{
   sample.insertAdjacentHTML('afterend','<div class="help11"><button class="jump" id="tip11">需要提示</button><div id="hint11"></div></div>');
   practice11(k);
-  const sig=q.code.split('using namespace std;')[1].split(' {\n')[0].trim();
+  const sig=signature13(k);
   let level=0;
-  const prompts=[tip[0],tip[1],'用样例 '+q.cases[0][0]+' 手推一次，再用 '+q.cases[1][0]+' 检查刚才的规则。',sig+' {\n  // '+tip[0]+'\n  // '+tip[1]+'\n}',solution11(k)];
+  const prompts=[tip[0],tip[1],'用样例 '+q.cases[0][0]+' 手推一次，再用 '+q.cases[1][0]+' 检查刚才的规则。',sig+' {\n    // '+tip[0]+'\n    // '+tip[1]+'\n}',example13(k)];
   $('tip11').onclick=()=>{
-   $('hint11').insertAdjacentHTML('beforeend',`<p>${level===4?'参考实现 · 阅读后请独立重写':'提示 '+(level+1)}</p><pre>${esc(prompts[level])}</pre>`);
+   $('hint11').insertAdjacentHTML('beforeend',`<p>${level===4?'参考实现 · C++17 工程写法':'提示 '+(level+1)}</p><pre>${esc(prompts[level])}</pre>`);
    const h=school11.hints[k]??={count:0,max:0};h.count++;h.max=Math.max(h.max,++level);save11();
    $('tip11').textContent=level===4?'查看参考实现':'下一条提示';$('tip11').hidden=level===5;
-   if(level===5)$('hint11').insertAdjacentHTML('beforeend',link11('#blind-'+k,'不看答案重新写','soft'))
+   if(level===5)$('hint11').insertAdjacentHTML('beforeend','<p>审查要点　'+esc(design13(k))+'</p>'+link11('#blind-'+k,'不看答案重新写','soft'))
   }
  }
  $('status10').insertAdjacentHTML('afterend','<div role="status" id="why11"></div>');
- $('code10').addEventListener('input',()=>{$('why11').replaceChildren()});
+
 }
 function after11(k,mode){
  const g=stage11(k),key=stageKey10(g.p,g.s);
@@ -3322,29 +4979,18 @@ function show10(k,mode='normal'){
  <div class="card block11">${blind?'':ladder11(k)+nav12(k,key)}${k==='bug1'?'<p>查看真实故障代码，使用 g++ -std=c++17 -pthread stop.cpp 并以 timeout 3s ./a.out 复现。修复后应打印 drained 并正常退出。</p><button class="soft" onclick="download(\'stop.cpp\',thread11)">下载 stop.cpp</button>':''}${judgeHTML10(k,mode)}</div>`;
  bind10(k,false,mode)
 }
-function diagnostic11(k,data,first,phase){
- if(phase==='compile'){
-  if(/expected ';'/.test(data))return '从首条错误所在行的上一行检查分号和括号。';
-  if(/undeclared|unknown type/.test(data))return '检查首个未声明的名称、作用域和头文件。';
-  if(/no matching|cannot initialize/.test(data))return '对照接口检查参数顺序、类型和引用。';
-  return '先修复第一处编译错误，再看后续报错。若指向 tests.cpp，请核对函数签名。'
- }
- if(phase==='run')return '检查越界、空容器访问和循环结束条件。';
- if(['tmpl','bound','generic'].includes(k)&&/6553|42949|18446/.test(data))return '这是边界用例。追加最后一位之前先检查剩余空间，越界时不能修改 out。';
- if(k==='tmpl'&&/12x|-1|\+2/.test(data))return '检查每一位是否合法。读完全部字符后再写回 out。';
- return tips11[k][0]
-}
 function log11(k){return school11.logs[k]??={tries:0,failed:0,errors:[],reviews:0,level:0}}
-function attempt11(k,mode,ok,data,first,phase){
+function attempt11(k,mode,ok,data,first,result,source,q){
  const l=log11(k),day=day11(),blind=mode==='blind';
+ const report=blind?null:feedback13(k,source,result,q.cases,first);
+ if(report)renderFeedback13(report,source,q,ok);
  l.tries++;l.last=day;l.success=ok;
  if(!school11.days.includes(day))school11.days.push(day);
  if(!ok){
   if(blind)l.independent=false;
-  const reason=diagnostic11(k,data,first,phase);
+  const reason=blind?'独立重写未通过，请对照失败输入复盘。':[report.title,report.line?'第 '+report.line+' 行 '+report.snippet:'',report.evidence,report.why,report.fix].filter(Boolean).join(' · ');
   l.failed++;l.due=day;l.level=0;
   l.errors.unshift({day,reason,sample:data.slice(0,600)});l.errors.length=Math.min(l.errors.length,6);
-  if(!blind)$('why11').textContent=reason;
  }else{
   if(blind){
    if(l.reviewDay!==day){

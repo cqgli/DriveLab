@@ -9,7 +9,7 @@ function parts11(k){
  return [...(g.p?[]:['tmpl','vec','file']),...keys11.slice(g.p*10,g.p*10+g.s+1)]
 }
 const file11=k=>({tmpl:'number.hpp',vec:'samples.hpp',file:'csv.hpp',d01:'check.hpp',d02:'sync.hpp',d03:'exit.hpp',d04:'stream.hpp',d05:'queue.hpp',d06:'slice.hpp',d07:'clock.hpp',d08:'missing.hpp',d09:'fault.hpp',d10:'release.hpp',e01:'sample.hpp',e02:'fifo.hpp',e03:'ring.hpp',e04:'crc.hpp',e05:'endian.hpp',e06:'debounce.hpp',e07:'transfer.hpp',e08:'can.hpp',e09:'dedup.hpp',e10:'audit.hpp'})[k]||k+'.cpp';
-const code11=k=>bank10.drafts[k]??problems10[k].code;
+const code11=k=>bank10.drafts[k]??starter13(k);
 const root11='driveLab-course-11';
 let school11={logs:{},proof:{},files:{},hints:{},gates:{},days:[],minutes:90,round:{},own:{},project:0};
 try{Object.assign(school11,JSON.parse(localStorage.getItem(root11)||'{}'))}catch{}
@@ -116,7 +116,7 @@ function fixture11(k){
 }
 function main11(k){
  let g=stage11(k);
- return [...parts11(k).map(i=>'#include "'+file11(i)+'"'),g.p?'':'#include "parse.cpp"','int main(){',g.p?'':String.raw`string row,camText,gpsText;bool second=false;
+ return [...parts11(k).map(i=>'#include "'+file11(i)+'"'),'using namespace std;',g.p?'':'#include "parse.cpp"','int main(){',g.p?'':String.raw`string row,camText,gpsText;bool second=false;
  while(getline(cin,row)){
    if(row=="---"){second=true;continue;}
    (second?gpsText:camText)+=row+"\n";

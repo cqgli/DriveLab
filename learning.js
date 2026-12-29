@@ -52,23 +52,23 @@ function coach11(k,mode){
  const sample=host.querySelector('details');
  if(mode==='blind'||mode==='exam'){
   sample.remove();
-  const signature=q.code.split('using namespace std;')[1].split(' {\n')[0].trim();
+  const signature=signature13(k);
   host.querySelector('.tools10').insertAdjacentHTML('beforebegin','<p>按下列接口独立实现。系统提供 main。重写模式复习原题，限时模式使用迁移需求。</p><pre>'+esc(signature)+'</pre>');
  }else{
   sample.insertAdjacentHTML('afterend','<div class="help11"><button class="jump" id="tip11">需要提示</button><div id="hint11"></div></div>');
   practice11(k);
-  const sig=q.code.split('using namespace std;')[1].split(' {\n')[0].trim();
+  const sig=signature13(k);
   let level=0;
-  const prompts=[tip[0],tip[1],'用样例 '+q.cases[0][0]+' 手推一次，再用 '+q.cases[1][0]+' 检查刚才的规则。',sig+' {\n  // '+tip[0]+'\n  // '+tip[1]+'\n}',solution11(k)];
+  const prompts=[tip[0],tip[1],'用样例 '+q.cases[0][0]+' 手推一次，再用 '+q.cases[1][0]+' 检查刚才的规则。',sig+' {\n    // '+tip[0]+'\n    // '+tip[1]+'\n}',example13(k)];
   $('tip11').onclick=()=>{
-   $('hint11').insertAdjacentHTML('beforeend',`<p>${level===4?'参考实现 · 阅读后请独立重写':'提示 '+(level+1)}</p><pre>${esc(prompts[level])}</pre>`);
+   $('hint11').insertAdjacentHTML('beforeend',`<p>${level===4?'参考实现 · C++17 工程写法':'提示 '+(level+1)}</p><pre>${esc(prompts[level])}</pre>`);
    const h=school11.hints[k]??={count:0,max:0};h.count++;h.max=Math.max(h.max,++level);save11();
    $('tip11').textContent=level===4?'查看参考实现':'下一条提示';$('tip11').hidden=level===5;
-   if(level===5)$('hint11').insertAdjacentHTML('beforeend',link11('#blind-'+k,'不看答案重新写','soft'))
+   if(level===5)$('hint11').insertAdjacentHTML('beforeend','<p>审查要点　'+esc(design13(k))+'</p>'+link11('#blind-'+k,'不看答案重新写','soft'))
   }
  }
  $('status10').insertAdjacentHTML('afterend','<div role="status" id="why11"></div>');
- $('code10').addEventListener('input',()=>{$('why11').replaceChildren()});
+
 }
 function after11(k,mode){
  const g=stage11(k),key=stageKey10(g.p,g.s);
@@ -87,29 +87,18 @@ function show10(k,mode='normal'){
  <div class="card block11">${blind?'':ladder11(k)+nav12(k,key)}${k==='bug1'?'<p>查看真实故障代码，使用 g++ -std=c++17 -pthread stop.cpp 并以 timeout 3s ./a.out 复现。修复后应打印 drained 并正常退出。</p><button class="soft" onclick="download(\'stop.cpp\',thread11)">下载 stop.cpp</button>':''}${judgeHTML10(k,mode)}</div>`;
  bind10(k,false,mode)
 }
-function diagnostic11(k,data,first,phase){
- if(phase==='compile'){
-  if(/expected ';'/.test(data))return '从首条错误所在行的上一行检查分号和括号。';
-  if(/undeclared|unknown type/.test(data))return '检查首个未声明的名称、作用域和头文件。';
-  if(/no matching|cannot initialize/.test(data))return '对照接口检查参数顺序、类型和引用。';
-  return '先修复第一处编译错误，再看后续报错。若指向 tests.cpp，请核对函数签名。'
- }
- if(phase==='run')return '检查越界、空容器访问和循环结束条件。';
- if(['tmpl','bound','generic'].includes(k)&&/6553|42949|18446/.test(data))return '这是边界用例。追加最后一位之前先检查剩余空间，越界时不能修改 out。';
- if(k==='tmpl'&&/12x|-1|\+2/.test(data))return '检查每一位是否合法。读完全部字符后再写回 out。';
- return tips11[k][0]
-}
 function log11(k){return school11.logs[k]??={tries:0,failed:0,errors:[],reviews:0,level:0}}
-function attempt11(k,mode,ok,data,first,phase){
+function attempt11(k,mode,ok,data,first,result,source,q){
  const l=log11(k),day=day11(),blind=mode==='blind';
+ const report=blind?null:feedback13(k,source,result,q.cases,first);
+ if(report)renderFeedback13(report,source,q,ok);
  l.tries++;l.last=day;l.success=ok;
  if(!school11.days.includes(day))school11.days.push(day);
  if(!ok){
   if(blind)l.independent=false;
-  const reason=diagnostic11(k,data,first,phase);
+  const reason=blind?'独立重写未通过，请对照失败输入复盘。':[report.title,report.line?'第 '+report.line+' 行 '+report.snippet:'',report.evidence,report.why,report.fix].filter(Boolean).join(' · ');
   l.failed++;l.due=day;l.level=0;
   l.errors.unshift({day,reason,sample:data.slice(0,600)});l.errors.length=Math.min(l.errors.length,6);
-  if(!blind)$('why11').textContent=reason;
  }else{
   if(blind){
    if(l.reviewDay!==day){

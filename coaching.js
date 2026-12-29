@@ -79,9 +79,9 @@ function replace11(code,body){return code.slice(0,code.indexOf(' {\n',code.index
 function solution11(k){return replace11(problems10[k].code,tips11[k][2])}
 function question11(k,mode){
  const q=problems10[k];
- if(mode==='normal')return q;
+ if(mode==='normal')return {...q,code:starter13(k)};
  // Remove the body even for faulty-code tickets.
- return {...q,cases:q.stage?[...q.cases].reverse():[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:q.code.slice(0,q.code.indexOf('using namespace std;')+20)+'\n\n// 独立写出接口与实现\n'}
+ return {...q,cases:q.stage?[...q.cases].reverse():[...q.cases.slice(1),variants11[k].map(String),q.cases[0]],code:starter13(k,true)}
 }
 
 // Short prediction and fill-in activities never grant a full exercise pass.
@@ -111,7 +111,7 @@ function practice11(k){
   $('fillHost11').innerHTML='<textarea class="mini11" spellcheck="false" aria-label="填空练习"></textarea><div class="actions"><button class="primary" id="try11">编译填空</button><small>替换 __TODO__ 后运行</small></div><pre id="miniLog11" role="status"></pre>';
   const area=$('fillHost11').querySelector('textarea'),btn=$('try11'),log=$('miniLog11');
   const slot='fill-'+k;
-  area.value=bank10.drafts[slot]??solution11(k).replace(fill11[k],'__TODO__');
+  area.value=bank10.drafts[slot]??example13(k,true);
   area.oninput=()=>{bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
   log.textContent=bank10.passed[slot]?'填空通过':'请补充缺失的表达式或语句。';
   btn.onclick=()=>{
@@ -122,10 +122,14 @@ function practice11(k){
    run10(source+q.driver,q.cases.map(c=>c[0]),x=>log.textContent=x,v=>{
     btn.disabled=false;$('run10').disabled=false;$('code10').readOnly=false;
     if(source!==area.value){log.textContent='代码已修改，请重新编译';return}
-    if(v.type==='error'){log.textContent=v.message;return}
+    const explain=first=>{
+      const r=feedback13(k,source,v,q.cases,first);
+      return [r.title+(r.line?' · 第 '+r.line+' 行':''),r.snippet,r.evidence,r.why,r.fix].filter(Boolean).join('\n');
+    };
+    if(v.type==='error'){log.textContent=(['compile','run'].includes(v.phase)?explain(-1)+'\n':'')+v.message;return}
     const fail=v.outputs.findIndex((o,i)=>o.exit||norm10(o.text)!==norm10(q.cases[i][1]));
     if(fail<0){bank10.passed[slot]=true;save10();log.textContent='填空通过。收起这里，在下面独立写完整函数。'}
-    else log.textContent='测试 '+(fail+1)+' 失败\n输入 '+q.cases[fail][0]+'\n实际 '+v.outputs[fail].text+'\n期望 '+q.cases[fail][1]
+    else log.textContent=explain(fail)
    })
   }
  }

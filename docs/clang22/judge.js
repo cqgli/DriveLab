@@ -20,7 +20,7 @@ self.localResource=async url=>{
 };
 const codec=new TextEncoder();
 self.onmessage=async({data:{source,inputs}})=>{
- let phase='init',diagnostics='';
+ let phase='init',diagnostics='',caseIndex=-1;
  try{
   if(!clang)clang=(await import('./bundle.js')).runClang;
   if(ready)postMessage({type:'progress',text:'正在编译 C++17…'});
@@ -35,6 +35,7 @@ self.onmessage=async({data:{source,inputs}})=>{
   const module=await WebAssembly.compile(app);
   const outputs=[];
   for(const input of inputs){
+   caseIndex++;
    let text='',err='',size=0;
    const writer=isErr=>{const d=new TextDecoder();return new ConsoleStdout(bytes=>{
     size+=bytes.byteLength;if(size>65536)throw Error('单次输出超出 64 KB，请检查循环或调试输出');
@@ -47,6 +48,6 @@ self.onmessage=async({data:{source,inputs}})=>{
   }
   postMessage({type:'result',outputs,diagnostics});
  }catch(e){
-  postMessage({type:'error',phase:phase==='init'&&ready?'compile':phase,message:(diagnostics||String(e)).slice(0,12000)})
+  postMessage({type:'error',caseIndex,phase:phase==='init'&&ready?'compile':phase,message:(phase==='run'?String(e)+'\n'+diagnostics:diagnostics||String(e)).slice(0,12000)})
  }
 }

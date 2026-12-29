@@ -25,7 +25,7 @@ function run10(source,inputs,progress,finish){
  }
  try{
   const cold=!worker10;
-  if(!worker10)worker10=new Worker('./clang22/judge.js?v=11',{type:'module'});
+  if(!worker10)worker10=new Worker('./clang22/judge.js?v=13',{type:'module'});
   busy10=worker10;
   progress(cold?'正在启动编译器，首次加载约 27 MB…':'正在编译 C++17…');
   limit10=setTimeout(()=>fail('编译或加载超时，请检查网络并重试。'),cold?150000:35000);
@@ -47,7 +47,7 @@ function run10(source,inputs,progress,finish){
 const norm10=x=>String(x).trim().replace(/\s+/g,' ');
 function judgeHTML10(k,mode='normal'){
  const q=question11(k,mode);
- return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
+ return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><small class="notice13">'+(mode==='normal'?'本地分析会对照代码和首个失败用例。排查建议请用测试验证。':'本轮独立作答，不显示代码提示。')+'</small><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
 }
 function bind10(k,inline=false,mode='normal'){
  const slot=mode==='normal'?k:mode==='exam'?examSlot12(k):mode+'-'+k;
@@ -65,6 +65,8 @@ function bind10(k,inline=false,mode='normal'){
  if(bank10.passed[slot]){message('上次提交全部通过 · '+q.cases.length+' / '+q.cases.length,'pass10');updateNext()}
  function ready(){button.textContent='运行并评测';area.readOnly=false;button.classList.remove('stop10')}
  function changed(){
+  $('why11').replaceChildren();
+  button.disabled=false;
   if(busy10){unload10();ready()}
   clearTimeout(delay10);
   bank10.drafts[slot]=area.value;delete bank10.passed[slot];
@@ -84,6 +86,8 @@ function bind10(k,inline=false,mode='normal'){
   if(auto.checked&&area.value.trim()){message('等待停笔…');delay10=setTimeout(submit,2000)}
  }
  function submit(){
+  if(button.disabled)return;
+  $('why11').replaceChildren();
   clearTimeout(delay10);
   if(busy10){unload10();ready();message('已停止，本次不计入结果。');return}
   if(mode==='exam'&&!allowed12(k)){message('本轮已经结束，草稿已保留。');return}
@@ -97,7 +101,7 @@ function bind10(k,inline=false,mode='normal'){
    ready();
    if(v.type==='error'){
     if(mode==='exam')examResult12(k,false);
-    else if(['compile','run'].includes(v.phase)||/运行超时/.test(v.message))attempt11(k,mode,false,v.message,-1,v.phase);
+    else if(['compile','run'].includes(v.phase)||/运行超时/.test(v.message))attempt11(k,mode,false,v.message,-1,v,attempted,q);
     message((v.phase==='compile'?'编译失败\n':v.phase==='run'?'运行错误\n':'')+v.message,'fail10');return
    }
    const lines=v.outputs.map(({text,exit,err},i)=>{
@@ -110,7 +114,7 @@ function bind10(k,inline=false,mode='normal'){
    message((pass?'全部通过':'还有 '+(q.cases.length-n)+' 组未通过')+' · '+n+' / '+q.cases.length,pass?'pass10':'fail10');
    bank10.drafts[slot]=attempted;bank10.passed[slot]=pass;save10();
    if(mode==='exam')examResult12(k,pass);
-   else attempt11(k,mode,pass,lines[first]?.data||'',first);
+   else attempt11(k,mode,pass,lines[first]?.data||'',first,v,attempted,q);
    if(first>=0)results.scrollTop=Math.max(0,results.children[first].offsetTop-results.offsetTop);
    if(pass){
     if(inline&&['tmpl','vec','file','bad'].includes(custom9)){
