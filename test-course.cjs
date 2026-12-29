@@ -1,8 +1,9 @@
 // Compile every teaching example in one native harness, including the faulty versions.
 const fs=require('node:fs'),vm=require('node:vm');
 const path=fs.readFileSync('path.js','utf8');
-const src=[path.slice(path.indexOf('function crc9'),path.indexOf('function binary9')), ...['exercises.js','coaching.js','curriculum.js','examples.js','feedback.js'].map(f=>fs.readFileSync(f,'utf8'))].join('\n');
+const src=[path.slice(path.indexOf('function crc9'),path.indexOf('function binary9')), ...['exercises.js','coaching.js','curriculum.js','examples.js','feedback.js','analyzer.js'].map(f=>fs.readFileSync(f,'utf8'))].join('\n');
 const tasks=vm.runInNewContext(src+'\n Object.values(problems10).map(q=>({...q,solution:solution11(q.id),starter:starter13(q.id),reference:example13(q.id),mini:fill11[q.id]?example13(q.id,true):null,hole:references13[q.id][1],extra:variants11[q.id],fill:fill11[q.id]}))',{TextEncoder});
+const trace=vm.runInNewContext(src+'\n({instrument14,readEvents14,explain14})',{TextEncoder,norm10:s=>s.trim()});
 let out='#include <sstream>\n',main='int main(){\nint errors=0;\n',count=0;
 const quote=x=>JSON.stringify(String(x));
 for(const q of tasks){
@@ -12,10 +13,12 @@ for(const q of tasks){
  count+=q.cases.length;
  if(q.fill && (!q.hole || q.mini.split('__TODO__').length!==2 || q.mini.replace('__TODO__',q.hole)!==q.reference))throw Error(k+' invalid warmup');
  if(q.reference.includes('using namespace std;'))throw Error(k+' global namespace import');
- for(const version of ['original','example',...(q.original||k.startsWith('bug')?['bad']:[])]){
+ const plan=trace.instrument14(q.reference);
+ if(!plan)throw Error(k+' reference cannot be traced');
+ for(const version of ['original','example','traced',...(q.original||k.startsWith('bug')?['bad']:[])]){
  const bad=version==='bad';
  const ns=k+version;
- const code=version==='example'?q.reference:bad?q.starter:q.solution;
+ const code=version==='traced'?plan.code.replace('recorded < 120','false'):version==='example'?q.reference:bad?q.starter:q.solution;
  const headers=code.match(/^#include .+$/gm).join('\n');
  const body=code.replace(/^#include .+$/gm,'');
  const driver=q.driver.split('int main(){')[1].replace(/using std::\w+;/g,'').replace('result=::messages(', 'result=messages(').trim().slice(0,-1);
@@ -59,3 +62,17 @@ for(const q of tasks) {
   assert.ok(wrong(q.id,q.starter,input,want,'?').why);
 }
 console.log('Feedback, starters and fill-in examples verified.');
+
+const traced=trace.instrument14("bool digit(char c){\n// if(c) return true;\nreturn c >= '0' || c <= '9';\n}");
+assert.equal(traced.sites.length,3);
+assert.equal(traced.sites[0].line,3);
+assert.match(traced.code,/return dl_watch14::value/);
+const output={text:'1',exit:0,err:'@dl14/0/true\n@dl14/2/true\n'};
+const events=trace.readEvents14(traced,output,output);
+assert.equal(events.length,2);
+assert.match(trace.explain14('digit','a','0',events),/短路/);
+assert.equal(trace.readEvents14(traced,output,{...output,text:'0'}).length,0);
+assert.equal(trace.instrument14('#define N 1\nint f(){return N;}'),null);
+const steps=[49,540,5451].map(value=>({kind:'赋值',text:'ans=ans*10+c',value:String(value),line:4,id:0}));
+assert.match(trace.explain14('number','123','123',steps),/第 4 行第 1 次赋值却得到 49/);
+console.log('Execution trace and replay safeguards verified.');

@@ -60,3 +60,9 @@ footer{flex-wrap:wrap;font-size:14px;gap:14px}footer a{font-size:14px}
 #why11 button:hover{background:#ffffff90}
 #why11 button:disabled{cursor:wait;opacity:.65}
 #why11 strong{display:block;overflow-wrap:anywhere}
+.trace14{margin:12px 0 0;color:#183f69;padding:14px 16px;background:#f3f8ff;border:1px solid #c6d9f2;border-radius:10px}
+.trace14 .steps14{display:grid;gap:5px;max-height:275px;overflow:auto;min-width:0}
+.trace14 button,#why11 .trace14 button{background:white;border:1px solid #c4d7ed;color:#16487a;border-radius:7px;cursor:pointer;padding:8px 10px;margin:0;text-align:left;line-height:1.55}
+.trace14 .steps14 button{white-space:pre-wrap;font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+.trace14 button:hover,#why11 .trace14 button:hover{background:#deedff}
+.trace14 button[hidden]{display:none}

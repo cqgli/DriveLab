@@ -111,13 +111,15 @@ function practice11(k){
   $('fillHost11').innerHTML='<textarea class="mini11" spellcheck="false" aria-label="填空练习"></textarea><div class="actions"><button class="primary" id="try11">编译填空</button><small>替换 __TODO__ 后运行</small></div><pre id="miniLog11" role="status"></pre>';
   const area=$('fillHost11').querySelector('textarea'),btn=$('try11'),log=$('miniLog11');
   const slot='fill-'+k;
+  const trace=document.createElement('div');
+  log.after(trace);
   area.value=bank10.drafts[slot]??example13(k,true);
-  area.oninput=()=>{bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
+  area.oninput=()=>{trace.replaceChildren();bank10.drafts[slot]=area.value;delete bank10.passed[slot];save10();log.textContent=''};
   log.textContent=bank10.passed[slot]?'填空通过':'请补充缺失的表达式或语句。';
   btn.onclick=()=>{
    if(busy10){log.textContent='请等当前编译结束。';return}
    if(area.value.includes('__TODO__')){log.textContent='请先替换 __TODO__。';return}
-   const source=area.value;
+   const source=area.value;trace.replaceChildren();
    clearTimeout(delay10);btn.disabled=true;$('run10').disabled=true;$('code10').readOnly=true;
    run10(source+q.driver,q.cases.map(c=>c[0]),x=>log.textContent=x,v=>{
     btn.disabled=false;$('run10').disabled=false;$('code10').readOnly=false;
@@ -129,7 +131,10 @@ function practice11(k){
     if(v.type==='error'){log.textContent=(['compile','run'].includes(v.phase)?explain(-1)+'\n':'')+v.message;return}
     const fail=v.outputs.findIndex((o,i)=>o.exit||norm10(o.text)!==norm10(q.cases[i][1]));
     if(fail<0){bank10.passed[slot]=true;save10();log.textContent='填空通过。收起这里，在下面独立写完整函数。'}
-    else log.textContent=explain(fail)
+    else {
+      log.textContent=explain(fail);
+      replay14({host:trace,area,q,source,result:v,first:fail,automatic:false});
+    }
    })
   }
  }

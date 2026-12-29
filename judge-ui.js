@@ -47,7 +47,7 @@ function run10(source,inputs,progress,finish){
 const norm10=x=>String(x).trim().replace(/\s+/g,' ');
 function judgeHTML10(k,mode='normal'){
  const q=question11(k,mode);
- return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><small class="notice13">'+(mode==='normal'?'本地分析会对照代码和首个失败用例。排查建议请用测试验证。':'本轮独立作答，不显示代码提示。')+'</small><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
+ return '<section class="judge10"><div class="line"><h3>C++17 · '+q.name+'</h3><span class="tag">'+q.cases.length+' 组测试</span></div><p>'+esc(q.desc)+'</p><details><summary>查看样例和测试入口</summary><p>输入</p><pre>'+esc(q.cases[0][0])+'</pre><p>期望输出</p><pre>'+esc(q.cases[0][1])+'</pre><p>只写指定函数，系统自动添加 main。按空白分隔比较结果，调试信息可以写到 cerr。</p><pre>'+esc(q.driver)+'</pre></details><div class="tools10"><span>exercise.cpp</span><button id="get10">下载代码</button><button id="reset10">恢复模板</button></div><textarea spellcheck="false" id="code10" wrap="off" aria-label="C++17 代码编辑器"></textarea><div class="line commands10"><button class="primary" id="run10">运行并评测</button><label><input type="checkbox" id="auto10"> 停笔 2 秒自动评测</label><small id="save10"></small></div><small class="notice13">'+(mode==='normal'?'答错时会在本机用首个失败输入追踪代码。点执行步骤可定位原语句。':'本轮独立作答，不显示代码提示。')+'</small><div id="status10" role="status" aria-live="polite"></div><div id="results10"></div><div id="next10" class="actions"></div><details><summary>编译环境与限制</summary><p>首次按需下载约 27 MB。使用 <a href="clang22/NOTICE.txt" target="_blank" rel="noopener">YoWASP Clang 与 WASI</a>，在浏览器编译和运行，代码与草稿留在本机。支持 C++17 单文件标准库练习，禁用异常。内存上限 64 MiB，每组输出上限 64 KiB，整轮执行限时 4 秒。真实文件、Linux、ROS 2 与板卡仍按任务单验收。</p></details></section>'
 }
 function bind10(k,inline=false,mode='normal'){
  const slot=mode==='normal'?k:mode==='exam'?examSlot12(k):mode+'-'+k;
@@ -65,6 +65,7 @@ function bind10(k,inline=false,mode='normal'){
  if(bank10.passed[slot]){message('上次提交全部通过 · '+q.cases.length+' / '+q.cases.length,'pass10');updateNext()}
  function ready(){button.textContent='运行并评测';area.readOnly=false;button.classList.remove('stop10')}
  function changed(){
+  $('why11').querySelector('.trace14 .stop14')?.click();
   $('why11').replaceChildren();
   button.disabled=false;
   if(busy10){unload10();ready()}
@@ -115,6 +116,7 @@ function bind10(k,inline=false,mode='normal'){
    bank10.drafts[slot]=attempted;bank10.passed[slot]=pass;save10();
    if(mode==='exam')examResult12(k,pass);
    else attempt11(k,mode,pass,lines[first]?.data||'',first,v,attempted,q);
+   if(mode==='normal' && first>=0)replay14({host:$('why11'),area,q,source:attempted,result:v,first,automatic:!auto.checked});
    if(first>=0)results.scrollTop=Math.max(0,results.children[first].offsetTop-results.offsetTop);
    if(pass){
     if(inline&&['tmpl','vec','file','bad'].includes(custom9)){
